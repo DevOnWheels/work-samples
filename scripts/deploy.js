@@ -24,22 +24,22 @@ const STATE_FILE = '.ftp-deploy-sync-state.json';
  * instead of failing later with an unclear connection error.
  */
 function readConfig() {
-  const missing = REQUIRED_VARIABLES.filter((name) => !process.env[name]);
+    const missing = REQUIRED_VARIABLES.filter((name) => !process.env[name]);
 
-  if (missing.length > 0) {
-    throw new Error(`Missing environment variables: ${missing.join(', ')}. See .env.example.`);
-  }
+    if (missing.length > 0) {
+        throw new Error(`Missing environment variables: ${missing.join(', ')}. See .env.example.`);
+    }
 
-  return {
-    server: process.env.FTP_SERVER,
-    username: process.env.FTP_USERNAME,
-    password: process.env.FTP_PASSWORD,
-    serverDir: process.env.FTP_SERVER_DIR,
-    port: Number(process.env.FTP_PORT ?? 21),
-    protocol: process.env.FTP_PROTOCOL ?? 'ftps',
-    security: process.env.FTP_SECURITY ?? 'strict',
-    dryRun: process.env.FTP_DRY_RUN === 'true',
-  };
+    return {
+        server: process.env.FTP_SERVER,
+        username: process.env.FTP_USERNAME,
+        password: process.env.FTP_PASSWORD,
+        serverDir: process.env.FTP_SERVER_DIR,
+        port: Number(process.env.FTP_PORT ?? 21),
+        protocol: process.env.FTP_PROTOCOL ?? 'ftps',
+        security: process.env.FTP_SECURITY ?? 'strict',
+        dryRun: process.env.FTP_DRY_RUN === 'true',
+    };
 }
 
 /**
@@ -47,7 +47,7 @@ function readConfig() {
  * because ftp-deploy requires `local-dir` and `server-dir` to end with one.
  */
 function withTrailingSlash(directory) {
-  return directory.endsWith('/') ? directory : `${directory}/`;
+    return directory.endsWith('/') ? directory : `${directory}/`;
 }
 
 /**
@@ -55,8 +55,8 @@ function withTrailingSlash(directory) {
  * The name becomes the sample's folder on the server.
  */
 async function readPackageName() {
-  const packageJson = await readFile(path.join(process.cwd(), 'package.json'), 'utf8');
-  return JSON.parse(packageJson).name;
+    const packageJson = await readFile(path.join(process.cwd(), 'package.json'), 'utf8');
+    return JSON.parse(packageJson).name;
 }
 
 /**
@@ -72,40 +72,40 @@ async function readPackageName() {
  * recreated; the only cost is that the next deployment uploads all files again.
  */
 async function ensureSyncState(config, serverDir) {
-  const client = new Client();
-
-  try {
-    await client.access({
-      host: config.server,
-      user: config.username,
-      password: config.password,
-      port: config.port,
-      secure: config.protocol === 'ftps-legacy' ? 'implicit' : config.protocol === 'ftps',
-      secureOptions: { rejectUnauthorized: config.security === 'strict' },
-    });
-
-    // ensureDir creates missing folders and changes into the target folder.
-    await client.ensureDir(serverDir);
+    const client = new Client();
 
     try {
-      await client.size(STATE_FILE);
-      return;
-    } catch {
-      // No state file yet: this is the first deployment of this work sample.
+        await client.access({
+            host: config.server,
+            user: config.username,
+            password: config.password,
+            port: config.port,
+            secure: config.protocol === 'ftps-legacy' ? 'implicit' : config.protocol === 'ftps',
+            secureOptions: { rejectUnauthorized: config.security === 'strict' },
+        });
+
+        // ensureDir creates missing folders and changes into the target folder.
+        await client.ensureDir(serverDir);
+
+        try {
+            await client.size(STATE_FILE);
+            return;
+        } catch {
+            // No state file yet: this is the first deployment of this work sample.
+        }
+
+        const emptyState = {
+            description: 'Sync state of ftp-deploy. Do not delete, or the next deployment uploads all files again.',
+            version: '1.0.0',
+            generatedTime: Date.now(),
+            data: [],
+        };
+
+        await client.uploadFrom(Readable.from([JSON.stringify(emptyState, null, 4)]), STATE_FILE);
+        console.info(`Created an empty ${STATE_FILE} in ${serverDir}`);
+    } finally {
+        client.close();
     }
-
-    const emptyState = {
-      description: 'Sync state of ftp-deploy. Do not delete, or the next deployment uploads all files again.',
-      version: '1.0.0',
-      generatedTime: Date.now(),
-      data: [],
-    };
-
-    await client.uploadFrom(Readable.from([JSON.stringify(emptyState, null, 4)]), STATE_FILE);
-    console.info(`Created an empty ${STATE_FILE} in ${serverDir}`);
-  } finally {
-    client.close();
-  }
 }
 
 /**
@@ -113,32 +113,32 @@ async function ensureSyncState(config, serverDir) {
  * so `npm run deploy --workspaces` reports which sample failed.
  */
 async function main() {
-  const config = readConfig();
-  const packageName = await readPackageName();
-  const serverDir = `${withTrailingSlash(config.serverDir)}${packageName}/`;
+    const config = readConfig();
+    const packageName = await readPackageName();
+    const serverDir = `${withTrailingSlash(config.serverDir)}${packageName}/`;
 
-  console.info(`Deploying ${packageName} to ${config.server}:${serverDir}${config.dryRun ? ' (dry run)' : ''}`);
+    console.info(`Deploying ${packageName} to ${config.server}:${serverDir}${config.dryRun ? ' (dry run)' : ''}`);
 
-  // A dry run must not change the server, so the state file is only created for real deployments.
-  if (!config.dryRun) {
-    await ensureSyncState(config, serverDir);
-  }
+    // A dry run must not change the server, so the state file is only created for real deployments.
+    if (!config.dryRun) {
+        await ensureSyncState(config, serverDir);
+    }
 
-  await deploy({
-    server: config.server,
-    username: config.username,
-    password: config.password,
-    port: config.port,
-    protocol: config.protocol,
-    security: config.security,
-    'local-dir': './dist/',
-    'server-dir': serverDir,
-    'dry-run': config.dryRun,
-    'log-level': 'standard',
-  });
+    await deploy({
+        server: config.server,
+        username: config.username,
+        password: config.password,
+        port: config.port,
+        protocol: config.protocol,
+        security: config.security,
+        'local-dir': './dist/',
+        'server-dir': serverDir,
+        'dry-run': config.dryRun,
+        'log-level': 'standard',
+    });
 }
 
 main().catch((error) => {
-  console.error(`Deployment failed: ${error.message}`);
-  process.exitCode = 1;
+    console.error(`Deployment failed: ${error.message}`);
+    process.exitCode = 1;
 });

@@ -13,14 +13,14 @@ Entries are grouped per work sample and phase, newest at the end.
 
 ### Where Claude Code sped things up
 
-| Task                    | What Claude did                                                                                                         | Effect                                                                                     |
-|-------------------------|-------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Design exploration      | Built a moodboard with three style directions, a teal palette in oklch and a type specimen as one HTML page.             | Three directions to compare side by side within one session instead of separate sketches.  |
-| Contrast check          | Converted the oklch palette to sRGB and calculated WCAG contrast ratios for every planned text/background pair.         | Showed early that `teal-600` (4.4:1) fails for normal text, so `teal-700` became primary.  |
-| Font license research   | Compared sources on the Atkinson Hyperlegible Next license and fetched the OFL texts from the Google Fonts repository.  | License question answered with primary sources and documented in ADR 005.                  |
-| Font file selection     | Compared the sizes of static and variable WOFF2 files and wrote the `@font-face` rules.                                 | 2 files instead of 6 static weights; Next is 48 KB instead of 98 KB.                       |
-| Setup guide             | Wrote a step-by-step guide for npm workspaces, Vite and Tailwind v4 instead of generating the boilerplate.              | The developer set up the project himself and can explain each file.                        |
-| Decision records        | Drafted `docs/decisions.md` from the decisions made in conversation.                                                    | Six ADRs written while the reasoning was still fresh.                                      |
+| Task                  | What Claude did                                                                                                        | Effect                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Design exploration    | Built a moodboard with three style directions, a teal palette in oklch and a type specimen as one HTML page.           | Three directions to compare side by side within one session instead of separate sketches. |
+| Contrast check        | Converted the oklch palette to sRGB and calculated WCAG contrast ratios for every planned text/background pair.        | Showed early that `teal-600` (4.4:1) fails for normal text, so `teal-700` became primary. |
+| Font license research | Compared sources on the Atkinson Hyperlegible Next license and fetched the OFL texts from the Google Fonts repository. | License question answered with primary sources and documented in ADR 005.                 |
+| Font file selection   | Compared the sizes of static and variable WOFF2 files and wrote the `@font-face` rules.                                | 2 files instead of 6 static weights; Next is 48 KB instead of 98 KB.                      |
+| Setup guide           | Wrote a step-by-step guide for npm workspaces, Vite and Tailwind v4 instead of generating the boilerplate.             | The developer set up the project himself and can explain each file.                       |
+| Decision records      | Drafted `docs/decisions.md` from the decisions made in conversation.                                                   | Six ADRs written while the reasoning was still fresh.                                     |
 
 ### Where Claude Code needed correcting
 

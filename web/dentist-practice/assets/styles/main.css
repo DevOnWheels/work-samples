@@ -1,10 +1,10 @@
-@import "tailwindcss";
-@import "./fonts.css";
+@import 'tailwindcss';
+@import './fonts.css';
 
 @theme {
     /* Fonts: replace Tailwind's default sans and mono stacks */
-    --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-    --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+    --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
 
     /* Remove Tailwind's built-in teal scale, then define our own */
     --color-teal-*: initial;
