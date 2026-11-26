@@ -1,4 +1,4 @@
-# CLAUDE.md – Energy Atlas Ortenau (Portfolio Project)
+# CLAUDE.md – Work samples for Dev On Wheels
 
 ## Purpose of this document
 
@@ -7,7 +7,7 @@ order, and consider a phase complete only when all of its acceptance criteria ar
 
 ## Goal
 
-The project exists to showcase multiple small work samples for customer websites. Customers can be in the health segment, clubs/associations, and small businesses. 
+The project exists to showcase multiple small work samples for customer websites. Customers can be in the health segment, clubs/associations, and small businesses.
 Its code and README should demonstrate:
 
 1. a clean, modern **Semantic HTML and Tailwind** frontend,
@@ -23,12 +23,12 @@ Small, finished, and polished beats large and half-done. Target scope: a few wor
 - **Therefore, briefly explain Tailwind patterns** the first time you use them (special classes, especially layout
   classes). The developer must be able to explain every line in a job interview.
 - Talk to the developer in **German**, using the informal "du". Everything that goes into the project documentation is written in *
-  *English**, content of the work samples is in **German** (see guidelines).
+  _English_*, content of the work samples is in **German** (see guidelines).
 
 ## Tech stack (mandatory)
 
 | Area           | Choice                                     |
-|----------------|--------------------------------------------|
+| -------------- | ------------------------------------------ |
 | Build          | Vite                                       |
 | Frontend       | Semantic HTML, Javascript in `strict` mode |
 | Styling        | Tailwind, CSS Modules                      |
@@ -66,10 +66,10 @@ Only add new dependencies after asking and briefly justify each one.
 
 ### General
 
-- Each website project has its own directory in the ``web/`` folder.
+- Each website project has its own directory in the `web/` folder.
 - **Language:** – English for code, identifiers, comments, commit messages, README, and all documents under `docs/`. The content of each work sample is written in German.
 - Work in **small, traceable steps**. One commit = one logical change, using Conventional Commits (`feat:`, `fix:`,
-  `test:`, `docs:`, `refactor:`, `chore:`).
+  `test:`, `docs:`, `refactor:`, `style:`, `chore:`).
 - Before larger changes, briefly outline the plan and wait for confirmation.
 
 ### Frontend
@@ -96,7 +96,7 @@ precedence over working through the phases quickly.
   whole phase at once.
 - **Plan first, then wait.** Before every step, present a short plan (what, which files, why) and wait for explicit
   approval before changing any code.
-- For each work sample the developer 
+- For each work sample the developer
 - **No commits by Claude.** Claude proposes a commit message; the developer reviews the diff and commits himself.
 - Each work sample must be created in its own feature branch.
 
@@ -108,7 +108,7 @@ Design sketch: find inspirations and resources for the design of the work sample
 
 ### Phase 1 – Implementation
 
-Work sample scaffold: assets like scripts, styles, fonts, and images are stored in an extra directory within the work sample. Use only Semantic HTML, if no fitting semantic tag can be used, use ARIA properties instead. Create the design with Tailwind. 
+Work sample scaffold: assets like scripts, styles, fonts, and images are stored in an extra directory within the work sample. Use only Semantic HTML, if no fitting semantic tag can be used, use ARIA properties instead. Create the design with Tailwind.
 
 ### Phase 2 – Quality
 

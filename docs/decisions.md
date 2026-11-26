@@ -3,15 +3,16 @@
 Short architecture decision records (ADR). Each entry states the context, the decision and its consequences.
 Newer decisions are appended at the end. A decision that is replaced keeps its entry and is marked as superseded.
 
-| No. | Decision                                                  | Scope            | Date       |
-|-----|-----------------------------------------------------------|------------------|------------|
-| 001 | npm workspaces, one package per work sample               | Repository       | 2026-11-26 |
-| 002 | Relative base path for Vite builds                        | Repository       | 2026-11-26 |
-| 003 | Strict mode through ES modules instead of `'use strict'`  | Repository       | 2026-11-26 |
-| 004 | Module script in `<head>`                                 | Repository       | 2026-11-26 |
-| 005 | Self-hosted variable WOFF2 fonts                          | Dentist practice | 2026-11-26 |
-| 006 | Teal palette in oklch, teal-700 for interactive elements  | Dentist practice | 2026-11-26 |
-| 007 | FTPS deployment with ftp-deploy and a shared script       | Repository       | 2026-11-26 |
+| No. | Decision                                                 | Scope            | Date       |
+| --- | -------------------------------------------------------- | ---------------- | ---------- |
+| 001 | npm workspaces, one package per work sample              | Repository       | 2026-11-26 |
+| 002 | Relative base path for Vite builds                       | Repository       | 2026-11-26 |
+| 003 | Strict mode through ES modules instead of `'use strict'` | Repository       | 2026-11-26 |
+| 004 | Module script in `<head>`                                | Repository       | 2026-11-26 |
+| 005 | Self-hosted variable WOFF2 fonts                         | Dentist practice | 2026-11-26 |
+| 006 | Teal palette in oklch, teal-700 for interactive elements | Dentist practice | 2026-11-26 |
+| 007 | FTPS deployment with ftp-deploy and a shared script      | Repository       | 2026-11-26 |
+| 008 | HTML excluded from Prettier                              | Repository       | 2026-11-26 |
 
 ---
 
@@ -143,3 +144,19 @@ FTPS with strict certificate checking.
   `basic-ftp` as a direct dev dependency; it is already installed as a dependency of ftp-deploy.
 - In phase 2 the GitHub Action `SamKirkland/FTP-Deploy-Action`, built on the same library, can deploy from CI with
   GitHub Secrets instead of `.env`.
+
+## 008 – HTML excluded from Prettier
+
+**Status:** accepted
+
+**Context:** Prettier formats the whole repository (`npm run format`, checked by `npm run lint`). For HTML it breaks
+long attribute lists over several lines and moves closing tags, e.g. `>Termin vereinbaren</a` on its own line. The
+developer found the result hard to read, especially with long Tailwind class lists.
+
+**Decision:** `.prettierignore` excludes `*.html`. HTML keeps the developer's own formatting; JavaScript, CSS, JSON,
+YAML and Markdown are still formatted by Prettier.
+
+**Consequences:**
+
+- HTML formatting is not checked automatically and relies on the developer's discipline and editor settings.
+- W3C validation (an acceptance criterion) is unaffected, since it checks markup, not formatting.
