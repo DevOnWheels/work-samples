@@ -11,6 +11,7 @@ Newer decisions are appended at the end. A decision that is replaced keeps its e
 | 004 | Module script in `<head>`                                 | Repository       | 2026-11-26 |
 | 005 | Self-hosted variable WOFF2 fonts                          | Dentist practice | 2026-11-26 |
 | 006 | Teal palette in oklch, teal-700 for interactive elements  | Dentist practice | 2026-11-26 |
+| 007 | FTPS deployment with ftp-deploy and a shared script       | Repository       | 2026-11-26 |
 
 ---
 
@@ -112,3 +113,33 @@ WCAG 2.1 AA contrast. Color names are English.
 
 **Consequences:** Body text and interactive elements meet AA. Contrast ratios were calculated from oklch values and
 must be re-checked with an external checker before release.
+
+## 007 – FTPS deployment with ftp-deploy and a shared script
+
+**Status:** accepted
+
+**Context:** Work samples are published to `devonwheels.net/work-samples/<sample>/` on shared hosting that offers
+FTPS. The developer already uses `@samkirkland/ftp-deploy` for his own site. Credentials must not end up in Git, and
+npm runs scripts through `cmd` on Windows, so `$VARIABLE` expansion inside `package.json` scripts is not portable.
+
+**Decision:** `@samkirkland/ftp-deploy` is a root dev dependency, called from `scripts/deploy.js` through its
+JavaScript API. Each sample defines `predeploy` (build) and `deploy` (run the shared script). The script uploads the
+sample's `dist/` folder to `<FTP_SERVER_DIR>/<package name>/`. Settings come from a `.env` file in the repository root,
+loaded by Node's `--env-file-if-exists`; `.env` is ignored by Git and `.env.example` documents the keys. Defaults are
+FTPS with strict certificate checking.
+
+**Consequences:**
+
+- `npm run deploy -w web/<sample>` builds and uploads one sample; `npm run deploy` does it for all samples in turn.
+- After the first upload only changed files are transferred. ftp-deploy stores its sync state as
+  `.ftp-deploy-sync-state.json` in each sample folder on the server, which makes the file list publicly readable.
+- `npm audit` reports two high-severity advisories in `basic-ftp`, a dependency of ftp-deploy, with no fix available
+  (denial of service through malicious directory listings, crash on CR/LF in passwords). The tool only runs locally
+  against the developer's own server, so the risk is accepted; it must be re-evaluated before phase 2 runs
+  `npm audit` in CI.
+- On the first deployment of a sample, ftp-deploy tries to download a state file that does not exist yet. The
+  developer's FTPS server then resets the data connection (ECONNRESET) and the deployment aborts. The script therefore
+  uploads an empty state file first (checked with the SIZE command on the control connection). This needs
+  `basic-ftp` as a direct dev dependency; it is already installed as a dependency of ftp-deploy.
+- In phase 2 the GitHub Action `SamKirkland/FTP-Deploy-Action`, built on the same library, can deploy from CI with
+  GitHub Secrets instead of `.env`.

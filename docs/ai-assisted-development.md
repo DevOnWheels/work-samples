@@ -61,3 +61,32 @@ Entries are grouped per work sample and phase, newest at the end.
   release.
 - **Tool versions.** The setup guide targets Vite 8.4 and Tailwind 4.3.5, as reported by npm. Claude had not run this
   exact combination and said so in the guide.
+
+## Repository – Deployment script (2026-11-26)
+
+### Where Claude Code sped things up
+
+- Read the ftp-deploy README and type definitions, checked that the package's CommonJS build can be imported with
+  named ES module imports, and wrote `scripts/deploy.js` with a clear error for missing settings.
+- Tested the failure paths without real credentials: missing variables and an unreachable server both end with a
+  readable message and a failing exit code, and the password never appears in the log.
+- Ran `npm audit` after installing and reported the open `basic-ftp` advisories instead of hiding them.
+
+### Where Claude Code needed correcting or clarification
+
+- **SFTP vs. FTPS.** The developer first described the host as offering SFTP. Claude pointed out that ftp-deploy
+  only supports FTP and FTPS, and asked for the protocol shown in the FTP client before installing anything. The
+  server address starts with `ftps://`, so FTPS works.
+- **Uncertainty kept open:** whether the host uses explicit FTPS (port 21) or implicit FTPS (port 990) was not
+  verified. Both are configurable in `.env`, and the first run uses `FTP_DRY_RUN=true`.
+
+- **First deployment failed.** Claude stated that ftp-deploy handles a missing state file on the first run, based on
+  its source code. On the developer's server the attempt to download the missing file reset the FTPS data
+  connection (ECONNRESET) and aborted the deployment. The developer remembered that his private site only worked with
+  an existing state file; Claude then traced the error through the stack trace and added a step that creates an
+  empty state file first.
+
+### Decided by the developer
+
+- Server folder `work-samples/` with one sub-folder per sample, and the requirement that `npm run deploy` handles all
+  samples while `-w` targets a single one.
