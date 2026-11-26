@@ -18,7 +18,7 @@ Entries are grouped per work sample and phase, newest at the end.
 | Design exploration      | Built a moodboard with three style directions, a teal palette in oklch and a type specimen as one HTML page.             | Three directions to compare side by side within one session instead of separate sketches.  |
 | Contrast check          | Converted the oklch palette to sRGB and calculated WCAG contrast ratios for every planned text/background pair.         | Showed early that `teal-600` (4.4:1) fails for normal text, so `teal-700` became primary.  |
 | Font license research   | Compared sources on the Atkinson Hyperlegible Next license and fetched the OFL texts from the Google Fonts repository.  | License question answered with primary sources and documented in ADR 005.                  |
-| Font file selection     | Compared the sizes of static and variable WOFF2 files and wrote the `@font-face` rules.                                 | 2 files instead of 6 static weights; Next is 78 KB instead of 98 KB.                       |
+| Font file selection     | Compared the sizes of static and variable WOFF2 files and wrote the `@font-face` rules.                                 | 2 files instead of 6 static weights; Next is 48 KB instead of 98 KB.                       |
 | Setup guide             | Wrote a step-by-step guide for npm workspaces, Vite and Tailwind v4 instead of generating the boilerplate.              | The developer set up the project himself and can explain each file.                        |
 | Decision records        | Drafted `docs/decisions.md` from the decisions made in conversation.                                                    | Six ADRs written while the reasoning was still fresh.                                      |
 
@@ -42,8 +42,11 @@ Entries are grouped per work sample and phase, newest at the end.
 - **Project setup.** The developer set up npm workspaces, Vite, `index.html` and `main.js` himself from the guide
   instead of letting Claude generate them. Reason: he must be able to explain every line in an interview.
 - **Font files.** Claude suggested replacing the Braille Institute files with builds from the Google Fonts repository
-  so that license and files share one source. The developer kept the Braille Institute files because they are the
-  newest release from the original publisher.
+  so that license and files share one source. The developer first kept the Braille Institute files because they are
+  the newest release from the original publisher. He later found Firefox console warnings about a malformed `avar`
+  table while testing the setup by hand. Claude confirmed the defect in the Braille Institute files, showed that the
+  Google Fonts builds are correct, and converted those to WOFF2 (see ADR 005). The defect was found by manual browser
+  testing, not by the assistant.
 - **Design direction.** The developer chose direction A plus the emergency band from direction B, and confirmed the
   teal hue and the one-page layout.
 - **Content.** The page title was changed to the plural "Zahnärzte" so the practice can have several dentists. The

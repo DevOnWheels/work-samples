@@ -1,5 +1,7 @@
 /*
  * Self-hosted Atkinson Hyperlegible fonts (SIL Open Font License 1.1, Braille Institute).
+ * Converted to WOFF2 from the variable TTF builds in the Google Fonts repository (version 2.001);
+ * the Braille Institute download has a malformed avar table that Firefox discards.
  * Served locally instead of via Google Fonts so no visitor data reaches a third party (GDPR).
  * Each family is a single variable WOFF2 file that covers every weight from 200 to 800,
  * which is smaller than loading the four or more static weights the design uses.
@@ -8,7 +10,7 @@
 
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/AtkinsonHyperlegibleNextVF-Variable.woff2") format("woff2");
+  src: url("../fonts/AtkinsonHyperlegibleNext-Variable.woff2") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
@@ -16,7 +18,7 @@
 
 @font-face {
   font-family: "Atkinson Hyperlegible Mono";
-  src: url("../fonts/AtkinsonHyperlegibleMonoVF-Variable.woff2") format("woff2");
+  src: url("../fonts/AtkinsonHyperlegibleMono-Variable.woff2") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;

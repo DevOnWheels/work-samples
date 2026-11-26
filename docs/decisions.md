@@ -77,17 +77,25 @@ sends visitor IP addresses to a third party, which is a GDPR issue in Germany. T
 (400, 600, 700, 800) and Mono in two (400, 500).
 
 **Decision:** Both families are served from `assets/fonts/` as one variable WOFF2 file each (weights 200–800), taken
-unmodified from the Braille Institute download. `@font-face` rules live in `assets/styles/fonts.css` with
-`font-display: swap`. The SIL Open Font License texts from the Google Fonts repository are stored next to the fonts.
+converted from the variable TTF builds in the Google Fonts repository (version 2.001) with fontTools.
+`@font-face` rules live in `assets/styles/fonts.css` with `font-display: swap`. The SIL Open Font License texts from
+the same repository are stored next to the fonts.
+
+The first version used the variable WOFF2 files from the Braille Institute download. Firefox rejected their `avar`
+table ("Axis value map out of order"): the weight axis maps -1.0 to 0.018, above the value for 0.0. Firefox then
+interpolates weights linearly, so e.g. 700 renders differently from the designer's intent and possibly from other
+browsers. The Google Fonts builds have a correctly ordered `avar` table.
 
 **Consequences:**
 
 - No request to a third-party font host.
-- Next is 78 KB as a variable file versus 98 KB for the four static weights; any weight can be used without extra
-  requests.
+- Next is 48 KB and Mono 26 KB as variable files (Braille Institute files: 78 KB and 39 KB; four static Next weights:
+  98 KB). Any weight can be used without extra requests.
+- License text and font files come from the same source.
 - Italic styles are not included; browsers would synthesize them if ever used.
-- The Braille Institute download contains no license file. Whether the OFL text must accompany self-hosted web fonts
-  is not stated clearly by the OFL documentation, so it is included to be safe.
+- Whether the OFL text must accompany self-hosted web fonts is not stated clearly by the OFL documentation, so it is
+  included to be safe.
+- The OFL has no Reserved Font Names for these fonts, so converting TTF to WOFF2 is allowed.
 
 ## 006 – Teal palette in oklch, teal-700 for interactive elements
 
