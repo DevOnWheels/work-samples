@@ -1,16 +1,19 @@
 {
-  "name": "work-samples",
-  "private": true,
-  "type": "module",
-  "workspaces": [
-    "web/*"
-  ],
-  "scripts": {
-    "build": "npm run build --workspaces --if-present",
-    "deploy": "npm run deploy --workspaces --if-present"
-  },
-  "devDependencies": {
-    "@samkirkland/ftp-deploy": "^1.2.5",
-    "basic-ftp": "^5.3.1"
-  }
+    "name": "work-samples",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "web/*"
+    ],
+    "scripts": {
+        "build": "npm run build --workspaces --if-present",
+        "deploy": "npm run deploy --workspaces --if-present",
+        "lint": "prettier --check .",
+        "format": "prettier --write ."
+    },
+    "devDependencies": {
+        "@samkirkland/ftp-deploy": "^1.2.5",
+        "basic-ftp": "^5.3.1",
+        "prettier": "3.10.1"
+    }
 }
