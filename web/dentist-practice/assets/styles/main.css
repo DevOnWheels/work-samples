@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+@theme {
+    /* Fonts: replace Tailwind's default sans and mono stacks */
+    --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+
+    /* Remove Tailwind's built-in teal scale, then define our own */
+    --color-teal-*: initial;
+    --color-teal-50: oklch(0.975 0.018 190);
+    --color-teal-100: oklch(0.94 0.04 190);
+    --color-teal-300: oklch(0.82 0.09 190);
+    --color-teal-500: oklch(0.66 0.11 192);
+    --color-teal-600: oklch(0.56 0.1 194);
+    --color-teal-700: oklch(0.48 0.085 196);
+    --color-teal-900: oklch(0.3 0.055 205);
+
+    /* Neutrals and accents */
+    --color-ink: oklch(0.24 0.02 215);
+    --color-muted: oklch(0.48 0.02 210);
+    --color-surface: oklch(0.99 0.004 190);
+    --color-coral: oklch(0.55 0.15 35);
+}
