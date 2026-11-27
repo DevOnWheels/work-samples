@@ -22,3 +22,26 @@ jobs:
             - run: npm test
             - run: npm audit --omit=dev --audit-level=high
             - run: npm run build
+
+    deploy:
+        name: Deploy to devonwheels.net work samples
+        needs: check
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        concurrency: deploy
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - run: npm ci
+            - run: npm run deploy
+              env:
+                  FTP_SERVER: ${{ secrets.FTP_SERVER }}
+                  FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+                  FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+                  FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+                  FTP_DRY_RUN: 'false'
