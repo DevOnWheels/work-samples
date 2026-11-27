@@ -1,6 +1,7 @@
-/**
- * Entry point for the dentist work sample.
- * ES modules always run in strict mode, so no 'use strict' directive is needed.
- */
+import { highlightToday } from './opening-hours.js';
 
-console.info('dentist-practice: scripts loaded');
+const openingHours = document.querySelector('#opening-hours');
+
+if (openingHours) {
+    highlightToday(openingHours);
+}

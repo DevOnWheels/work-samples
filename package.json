@@ -9,7 +9,8 @@
         "build": "npm run build --workspaces --if-present",
         "deploy": "npm run deploy --workspaces --if-present",
         "lint": "eslint . && prettier --check .",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "test": "npm run test --workspaces --if-present"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
