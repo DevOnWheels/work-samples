@@ -135,15 +135,20 @@ FTPS with strict certificate checking.
 - After the first upload only changed files are transferred. ftp-deploy stores its sync state as
   `.ftp-deploy-sync-state.json` in each sample folder on the server, which makes the file list publicly readable.
 - `npm audit` reports two high-severity advisories in `basic-ftp`, a dependency of ftp-deploy, with no fix available
-  (denial of service through malicious directory listings, crash on CR/LF in passwords). The tool only runs locally
-  against the developer's own server, so the risk is accepted; it must be re-evaluated before phase 2 runs
-  `npm audit` in CI.
+  (denial of service through malicious directory listings, crash on CR/LF in passwords). The tool only connects to
+  the developer's own server with his own credentials, so the risk is accepted.
+- The CI runs `npm audit --omit=dev --audit-level=high`. It checks only runtime dependencies, i.e. code that could end
+  up on the website. There are none at the moment, since every sample ships only built HTML, CSS and JS. The
+  `basic-ftp` advisories therefore do not fail the pipeline, but `npm ci` still prints them as a warning. A full
+  `npm audit` would fail every run until `basic-ftp` publishes a fix; the advisories are re-checked when dependencies
+  are updated.
 - On the first deployment of a sample, ftp-deploy tries to download a state file that does not exist yet. The
   developer's FTPS server then resets the data connection (ECONNRESET) and the deployment aborts. The script therefore
   uploads an empty state file first (checked with the SIZE command on the control connection). This needs
   `basic-ftp` as a direct dev dependency; it is already installed as a dependency of ftp-deploy.
-- In phase 2 the GitHub Action `SamKirkland/FTP-Deploy-Action`, built on the same library, can deploy from CI with
-  GitHub Secrets instead of `.env`.
+- The CI deploys from `main` with the same `npm run deploy` as a local run. Credentials come from GitHub Secrets
+  (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) and the variable `FTP_SERVER_DIR` instead of `.env`. The deploy job
+  only starts after lint, test, audit and build have passed.
 
 ## 008 – HTML excluded from Prettier
 

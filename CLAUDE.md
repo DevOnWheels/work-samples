@@ -69,7 +69,7 @@ Only add new dependencies after asking and briefly justify each one.
 - Each website project has its own directory in the `web/` folder.
 - **Language:** – English for code, identifiers, comments, commit messages, README, and all documents under `docs/`. The content of each work sample is written in German.
 - Work in **small, traceable steps**. One commit = one logical change, using Conventional Commits (`feat:`, `fix:`,
-  `test:`, `docs:`, `refactor:`, `style:`, `chore:`, `ci`).
+  `test:`, `docs:`, `refactor:`, `style:`, `chore:`, `ci:`).
 - Before larger changes, briefly outline the plan and wait for confirmation.
 
 ### Frontend
