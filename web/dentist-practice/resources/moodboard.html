@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zahnpraxis Moodboard</title>
+    <link rel="preload" href="../assets/fonts/AtkinsonHyperlegibleNext-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/styles/fonts.css">
+    <style>
+        /* Layout: one reading column, moodboard sections stacked; style directions as framed mini-mockups that keep their own (light) colors */
+        :root {
+            /* proposed site palette (fixed, these ARE the swatches) */
+            --t50: oklch(0.975 0.018 190);
+            --t100: oklch(0.94 0.04 190);
+            --t300: oklch(0.82 0.09 190);
+            --t500: oklch(0.66 0.11 192);
+            --t600: oklch(0.56 0.10 194);
+            --t700: oklch(0.48 0.085 196);
+            --t900: oklch(0.30 0.055 205);
+            --ink: oklch(0.24 0.02 215);
+            --muted: oklch(0.48 0.02 210);
+            --sitebg: oklch(0.99 0.004 190);
+            --sand: oklch(0.95 0.025 80);
+            --sand5: oklch(0.80 0.08 70);
+            --coral: oklch(0.55 0.15 35);
+            --white: oklch(1 0 0);
+            /* page chrome */
+            --bg: oklch(0.985 0.005 190);
+            --fg: oklch(0.24 0.02 215);
+            --fg2: oklch(0.46 0.02 210);
+            --line: oklch(0.90 0.015 195);
+            --panel: oklch(1 0 0);
+            --accent: oklch(0.48 0.085 196);
+            --font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+            --mono: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: oklch(0.19 0.02 210);
+                --fg: oklch(0.95 0.01 190);
+                --fg2: oklch(0.76 0.02 200);
+                --line: oklch(0.32 0.025 205);
+                --panel: oklch(0.23 0.022 208);
+                --accent: oklch(0.80 0.09 190);
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: oklch(0.19 0.02 210);
+            --fg: oklch(0.95 0.01 190);
+            --fg2: oklch(0.76 0.02 200);
+            --line: oklch(0.32 0.025 205);
+            --panel: oklch(0.23 0.022 208);
+            --accent: oklch(0.80 0.09 190);
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--font);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px))
+        }
+
+        main {
+            max-width: 68rem;
+            margin: 0 auto;
+            padding-block: 3rem 4rem;
+            display: grid;
+            gap: 4rem
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+            line-height: 1.15;
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 800;
+            letter-spacing: -0.01em
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 700
+        }
+
+        p {
+            margin: 0;
+            max-width: 65ch
+        }
+
+        a {
+            color: var(--accent);
+            text-underline-offset: 3px
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 2px
+        }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: .8rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--fg2)
+        }
+
+        section {
+            display: grid;
+            gap: 1.5rem
+        }
+
+        .intro {
+            display: grid;
+            gap: 1rem
+        }
+
+        .meta {
+            font-family: var(--mono);
+            font-size: .85rem;
+            color: var(--fg2)
+        }
+
+        code {
+            font-family: var(--mono);
+            font-size: .9em
+        }
+
+        /* swatches */
+        .swatches {
+            display: grid;
+            grid-template-columns:repeat(auto-fill, minmax(10.5rem, 1fr));
+            gap: 1rem
+        }
+
+        .sw {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--panel);
+            display: grid
+        }
+
+        .chip {
+            height: 5.5rem;
+            display: flex;
+            align-items: flex-end;
+            padding: .5rem .65rem;
+            font-weight: 700;
+            font-size: 1.05rem
+        }
+
+        .sw dl {
+            margin: 0;
+            padding: .65rem;
+            display: grid;
+            gap: .15rem;
+            font-family: var(--mono);
+            font-size: .75rem;
+            color: var(--fg2)
+        }
+
+        .sw dt {
+            color: var(--fg);
+            font-family: var(--font);
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .sw dd {
+            margin: 0
+        }
+
+        .pass {
+            color: var(--fg)
+        }
+
+        .tablewrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--panel)
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: .95rem;
+            min-width: 34rem
+        }
+
+        th, td {
+            text-align: left;
+            padding: .6rem .8rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top
+        }
+
+        th {
+            font-size: .8rem;
+            font-family: var(--mono);
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--fg2);
+            font-weight: 500
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        td.num {
+            font-variant-numeric: tabular-nums;
+            font-family: var(--mono)
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: .75rem;
+            padding: .05rem .45rem;
+            border-radius: 99px;
+            border: 1px solid var(--line)
+        }
+
+        /* type */
+        .specimen {
+            display: grid;
+            gap: 1.25rem;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.5rem
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns:8rem 1fr;
+            gap: 1rem;
+            align-items: baseline
+        }
+
+        .row > * {
+            min-width: 0
+        }
+
+        .row .eyebrow {
+            font-size: .72rem
+        }
+
+        .glyphs {
+            font-size: 2.4rem;
+            font-weight: 400;
+            letter-spacing: .02em
+        }
+
+        @media (max-width: 560px) {
+            .row {
+                grid-template-columns:1fr;
+                gap: .25rem
+            }
+        }
+
+        /* direction mockups */
+        .dirs {
+            display: grid;
+            gap: 2.5rem
+        }
+
+        .dir {
+            display: grid;
+            grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: start
+        }
+
+        @media (max-width: 820px) {
+            .dir {
+                grid-template-columns:1fr
+            }
+        }
+
+        .dir ul {
+            margin: 0;
+            padding-left: 1.1rem;
+            display: grid;
+            gap: .35rem;
+            color: var(--fg2)
+        }
+
+        .dir .txt {
+            display: grid;
+            gap: .75rem
+        }
+
+        .mock {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            font-family: var(--font);
+            color: var(--ink);
+            background: var(--sitebg);
+            box-shadow: 0 1px 0 var(--line)
+        }
+
+        .mbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .75rem;
+            flex-wrap: wrap;
+            padding: .7rem 1rem;
+            font-size: .8rem
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: .95rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem
+        }
+
+        .mnav {
+            display: flex;
+            gap: .9rem;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            font-weight: 700;
+            font-size: .8rem;
+            padding: .5rem .9rem;
+            border-radius: 8px;
+            background: var(--t700);
+            color: var(--white)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--t700);
+            box-shadow: inset 0 0 0 2px var(--t700)
+        }
+
+        .mhero {
+            display: grid;
+            grid-template-columns:1.1fr .9fr;
+            gap: 1rem;
+            padding: 1.25rem 1rem 1.5rem;
+            align-items: center
+        }
+
+        @media (max-width: 480px) {
+            .mhero {
+                grid-template-columns:1fr
+            }
+        }
+
+        .mhero h4 {
+            margin: 0 0 .4rem;
+            font-size: 1.35rem;
+            line-height: 1.15;
+            font-weight: 800;
+            text-wrap: balance
+        }
+
+        .mhero p {
+            font-size: .82rem;
+            margin-bottom: .8rem
+        }
+
+        .photo {
+            aspect-ratio: 4/3;
+            max-width: 100%;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .photo span {
+            position: absolute;
+            left: .5rem;
+            bottom: .5rem;
+            font-family: var(--mono);
+            font-size: .65rem;
+            padding: .1rem .35rem;
+            border-radius: 4px;
+            background: oklch(1 0 0 / .85);
+            color: var(--ink)
+        }
+
+        .mcards {
+            display: grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap: .6rem;
+            padding: 0 1rem 1.2rem
+        }
+
+        .mcard {
+            border-radius: 10px;
+            padding: .65rem;
+            font-size: .72rem;
+            line-height: 1.35
+        }
+
+        .mcard b {
+            display: block;
+            font-size: .8rem;
+            margin-bottom: .15rem
+        }
+
+        .hours {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: .6rem 1rem;
+            font-size: .75rem;
+            font-family: var(--mono)
+        }
+
+        /* A */
+        .a .mbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--t100)
+        }
+
+        .a .logo {
+            color: var(--t700)
+        }
+
+        .a .photo {
+            background: linear-gradient(160deg, var(--t100), var(--t300))
+        }
+
+        .a .mcard {
+            background: var(--white);
+            border: 1px solid var(--t100)
+        }
+
+        .a .mcard b {
+            color: var(--t700)
+        }
+
+        .a .hours {
+            background: var(--t50);
+            color: var(--t900)
+        }
+
+        /* B */
+        .b {
+            background: var(--sand)
+        }
+
+        .b .mbar {
+            background: var(--sand)
+        }
+
+        .b .logo {
+            color: var(--t900)
+        }
+
+        .b .mhero h4 {
+            color: var(--t900)
+        }
+
+        .b .photo {
+            border-radius: 999px 999px 18px 18px;
+            background: linear-gradient(180deg, var(--sand5), var(--t300))
+        }
+
+        .b .mcard {
+            background: var(--white);
+            border-radius: 16px
+        }
+
+        .b .btn {
+            border-radius: 99px
+        }
+
+        .b .notfall {
+            background: var(--coral);
+            color: var(--white);
+            padding: .45rem 1rem;
+            font-size: .75rem;
+            font-weight: 700
+        }
+
+        /* C */
+        .c {
+            background: var(--t900);
+            color: var(--t50)
+        }
+
+        .c .mbar {
+            border-bottom: 1px solid oklch(1 0 0 / .15)
+        }
+
+        .c .logo {
+            color: var(--white)
+        }
+
+        .c .btn {
+            background: var(--t300);
+            color: var(--t900);
+            border-radius: 4px
+        }
+
+        .c .btn.ghost {
+            background: transparent;
+            color: var(--t100);
+            box-shadow: inset 0 0 0 2px var(--t300)
+        }
+
+        .c .photo {
+            border-radius: 4px;
+            background: linear-gradient(135deg, var(--t700), var(--t500))
+        }
+
+        .c .mcard {
+            background: oklch(1 0 0 / .06);
+            border: 1px solid oklch(1 0 0 / .14);
+            border-radius: 4px
+        }
+
+        .c .mcard b {
+            color: var(--t300)
+        }
+
+        .c .hours {
+            background: var(--t700);
+            color: var(--white)
+        }
+
+        .c .stat {
+            font-family: var(--mono);
+            font-size: 1.5rem;
+            color: var(--t300)
+        }
+
+        /* lists */
+        .cols {
+            display: grid;
+            grid-template-columns:repeat(auto-fit, minmax(18rem, 1fr));
+            gap: 1.5rem
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: grid;
+            gap: .6rem;
+            align-content: start
+        }
+
+        .card ul, .card ol {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: grid;
+            gap: .35rem
+        }
+
+        .ask {
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.25rem;
+            background: var(--panel);
+            border-radius: 0 10px 10px 0;
+            display: grid;
+            gap: .6rem
+        }
+
+        .ask ol {
+            margin: 0;
+            padding-left: 1.2rem;
+            display: grid;
+            gap: .4rem
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            a {
+                transition: color .15s
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main>
+    <header class="intro">
+        <span class="eyebrow">Phase 0 · Designskizze · Arbeitsprobe Zahnarztpraxis</span>
+        <h1>Zahnpraxis am Lindenplatz: Moodboard</h1>
+        <p>Fiktive Praxis als Arbeitsprobe. Vorgaben: klarer, ruhiger Auftritt, Teal als Hauptfarbe, Schriftfamilie
+            Atkinson Hyperlegible. Unten findest du eine Farbpalette mit geprüften Kontrasten, die Typografie, drei
+            Stilrichtungen zur Auswahl, einen Seitenaufbau und Quellen für Bilder und weitere Inspiration.</p>
+        <p class="meta">Branch: <code>feature/dentist-practice</code> · Stand 26.11.2026 · noch kein Code im Repo</p>
+    </header>
+
+    <section aria-labelledby="pal">
+        <span class="eyebrow">01 Farbe</span>
+        <h2 id="pal">Palette rund um Teal</h2>
+        <p>Alle Werte in oklch, Farbton 190 bis 205 für die Teal-Stufen. Die Neutraltöne sind leicht Richtung Teal
+            gefärbt, damit nichts wie Standardgrau wirkt. <code>sand</code> und <code>coral</code> sind optionale
+            Ergänzungen für Richtung B.</p>
+        <div class="swatches">
+            <div class="sw">
+                <div class="chip" style="background:var(--t50);color:var(--t900)">Aa</div>
+                <dl>
+                    <dt>teal-50</dt>
+                    <dd>oklch(0.975 0.018 190)</dd>
+                    <dd>#eafbf9 · Flächen</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--t100);color:var(--t900)">Aa</div>
+                <dl>
+                    <dt>teal-100</dt>
+                    <dd>oklch(0.94 0.04 190)</dd>
+                    <dd>#cef4f1 · Linien, Hover</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--t300);color:var(--t900)">Aa</div>
+                <dl>
+                    <dt>teal-300</dt>
+                    <dd>oklch(0.82 0.09 190)</dd>
+                    <dd>#7ad7d1 · Deko, Dark-Akzent</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--t500);color:var(--t900)">Aa</div>
+                <dl>
+                    <dt>teal-500</dt>
+                    <dd>oklch(0.66 0.11 192)</dd>
+                    <dd>#16a7a3 · nur Grafik</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--t700);color:var(--white)">Aa</div>
+                <dl>
+                    <dt>teal-700 · Primär</dt>
+                    <dd>oklch(0.48 0.085 196)</dd>
+                    <dd>#006c6d · Buttons, Links</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--t900);color:var(--white)">Aa</div>
+                <dl>
+                    <dt>teal-900</dt>
+                    <dd>oklch(0.30 0.055 205)</dd>
+                    <dd>#00353b · Headlines, Footer</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--ink);color:var(--white)">Aa</div>
+                <dl>
+                    <dt>ink</dt>
+                    <dd>oklch(0.24 0.02 215)</dd>
+                    <dd>#142225 · Fließtext</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--muted);color:var(--white)">Aa</div>
+                <dl>
+                    <dt>muted</dt>
+                    <dd>oklch(0.48 0.02 210)</dd>
+                    <dd>#516164 · Nebentext</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--sand);color:var(--t900)">Aa</div>
+                <dl>
+                    <dt>sand (optional)</dt>
+                    <dd>oklch(0.95 0.025 80)</dd>
+                    <dd>#f7eddc · warme Fläche</dd>
+                </dl>
+            </div>
+            <div class="sw">
+                <div class="chip" style="background:var(--coral);color:var(--white)">Aa</div>
+                <dl>
+                    <dt>coral (optional)</dt>
+                    <dd>oklch(0.55 0.15 35)</dd>
+                    <dd>#b8492e · Notfall-Hinweis</dd>
+                </dl>
+            </div>
+        </div>
+        <h3>Kontrast (WCAG 2.1)</h3>
+        <div class="tablewrap">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Kombination</th>
+                    <th scope="col">Verhältnis</th>
+                    <th scope="col">Ergebnis</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>ink auf white</td>
+                    <td class="num">16.4 : 1</td>
+                    <td><span class="badge">AAA</span></td>
+                </tr>
+                <tr>
+                    <td>teal-900 auf white</td>
+                    <td class="num">13.3 : 1</td>
+                    <td><span class="badge">AAA</span></td>
+                </tr>
+                <tr>
+                    <td>white auf teal-700 (Button)</td>
+                    <td class="num">6.2 : 1</td>
+                    <td><span class="badge">AA</span> Text jeder Größe</td>
+                </tr>
+                <tr>
+                    <td>muted auf white</td>
+                    <td class="num">6.5 : 1</td>
+                    <td><span class="badge">AA</span></td>
+                </tr>
+                <tr>
+                    <td>teal-700 auf sand</td>
+                    <td class="num">5.4 : 1</td>
+                    <td><span class="badge">AA</span></td>
+                </tr>
+                <tr>
+                    <td>white auf coral</td>
+                    <td class="num">5.2 : 1</td>
+                    <td><span class="badge">AA</span></td>
+                </tr>
+                <tr>
+                    <td>teal-300 auf teal-900 (Dark)</td>
+                    <td class="num">7.9 : 1</td>
+                    <td><span class="badge">AAA</span></td>
+                </tr>
+                <tr>
+                    <td>teal-600 auf white</td>
+                    <td class="num">4.4 : 1</td>
+                    <td><span class="badge">nur Großtext</span> darum nicht für Links</td>
+                </tr>
+                <tr>
+                    <td>teal-500 auf white</td>
+                    <td class="num">3.0 : 1</td>
+                    <td><span class="badge">nur Grafik</span> Icons, Flächen</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="meta">Berechnet über oklch → sRGB → relative Luminanz. Vor dem Bauen prüfe ich die finalen Paare
+            nochmal mit einem externen Checker.</p>
+    </section>
+
+    <section aria-labelledby="typo">
+        <span class="eyebrow">02 Typografie</span>
+        <h2 id="typo">Atkinson Hyperlegible</h2>
+        <p>Vom Braille Institute für gute Lesbarkeit bei Sehschwäche entwickelt, unterscheidbare Formen bei I l 1 und O
+            0. Passt inhaltlich gut zu einer Praxis, deren Patienten auch älter oder sehbeeinträchtigt sind. Ich schlage
+            die neuere Variante <strong>Atkinson Hyperlegible Next</strong> (variable Strichstärken 200 bis 800) für
+            alles vor und <strong>Atkinson Hyperlegible Mono</strong> sparsam für Öffnungszeiten und Telefonnummern.</p>
+        <div class="specimen">
+            <div class="row"><span class="eyebrow">Glyphen</span><span class="glyphs">Il1 O0 rn m ß äöü</span></div>
+            <div class="row"><span class="eyebrow">H1 · 800 · 3rem</span><span
+                    style="font-size:clamp(1.8rem,4.5vw,3rem);font-weight:800;line-height:1.1">Gesunde Zähne, entspannte Termine</span>
+            </div>
+            <div class="row"><span class="eyebrow">H2 · 700 · 2rem</span><span
+                    style="font-size:2rem;font-weight:700;line-height:1.2">Unsere Leistungen</span></div>
+            <div class="row"><span class="eyebrow">H3 · 600 · 1.25rem</span><span
+                    style="font-size:1.25rem;font-weight:600">Professionelle Zahnreinigung</span></div>
+            <div class="row"><span class="eyebrow">Text · 400 · 1.125rem</span>
+                <p style="font-size:1.125rem">Bei der Prophylaxe entfernen wir Beläge und Verfärbungen, auch an Stellen,
+                    die die Zahnbürste nicht erreicht. Eine Sitzung dauert etwa 45 bis 60 Minuten.</p></div>
+            <div class="row"><span class="eyebrow">Mono · 400</span><span style="font-family:var(--mono)">Mo–Do 08:00–18:00 · Fr 08:00–13:00 · 0781 123 45 67</span>
+            </div>
+        </div>
+        <p class="meta">Skala: Major Third (1.25), Basis 18px statt 16px, Zeilenhöhe 1.6 für Text. Schrift wird später
+            lokal eingebunden (keine Google-Fonts-Abfrage zur Laufzeit, wegen DSGVO). Unsicher: Ob die Lizenz der
+            Next-Variante identisch zur alten ist, prüfe ich vor dem Einbinden (die alte steht unter SIL Open Font
+            License).</p>
+    </section>
+
+    <section aria-labelledby="dirs">
+        <span class="eyebrow">03 Stilrichtungen</span>
+        <h2 id="dirs">Drei Richtungen zur Auswahl</h2>
+        <p>Gleiche Palette und Schrift, unterschiedliche Haltung. Die Skizzen zeigen Kopfzeile, Hero und
+            Leistungs-Karten. Bildflächen sind Platzhalter für Pexels- oder Unsplash-Fotos.</p>
+        <div class="dirs">
+
+            <article class="dir">
+                <div class="mock a" role="img" aria-label="Skizze Richtung A">
+                    <div class="mbar"><span class="logo">◐ Zahnpraxis am Lindenplatz</span><span class="mnav"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span
+                            class="btn">Termin</span></div>
+                    <div class="mhero">
+                        <div><h4>Gesunde Zähne, entspannte Termine</h4>
+                            <p>Zahnmedizin für die ganze Familie in Offenburg.</p><span
+                                    class="btn">Termin vereinbaren</span></div>
+                        <div class="photo"><span>Foto: Behandlungsraum, hell</span></div>
+                    </div>
+                    <div class="mcards">
+                        <div class="mcard"><b>Prophylaxe</b>Reinigung & Vorsorge</div>
+                        <div class="mcard"><b>Füllungen</b>zahnfarben, schonend</div>
+                        <div class="mcard"><b>Kinder</b>ohne Angst</div>
+                    </div>
+                    <div class="hours"><span>Mo–Do 08–18</span><span>Fr 08–13</span><span>0781 123 45 67</span></div>
+                </div>
+                <div class="txt">
+                    <h3>A · Klar & ruhig</h3>
+                    <p>Viel <code>white</code>, teal-700 als einzige kräftige Farbe, teal-50 für ruhige Bänder. Weiche
+                        Radien, feine Linien statt Schatten.</p>
+                    <ul>
+                        <li>wirkt hygienisch und aufgeräumt</li>
+                        <li>einfachster Weg zu WCAG AA und guter Performance</li>
+                        <li>Risiko: kann austauschbar wirken, die Fotos müssen den Charakter tragen</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="dir">
+                <div class="mock b" role="img" aria-label="Skizze Richtung B">
+                    <div class="notfall">Zahnschmerzen? Notdienst am Wochenende: 0781 123 45 00</div>
+                    <div class="mbar"><span class="logo">◐ Zahnpraxis am Lindenplatz</span><span class="mnav"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span
+                            class="btn">Termin</span></div>
+                    <div class="mhero">
+                        <div><h4>Hier dürfen Sie sich wohlfühlen</h4>
+                            <p>Ein Team, das zuhört und sich Zeit nimmt.</p><span class="btn">Termin vereinbaren</span>
+                            <span class="btn ghost">Team</span></div>
+                        <div class="photo"><span>Foto: Team, lächelnd</span></div>
+                    </div>
+                    <div class="mcards">
+                        <div class="mcard"><b>Angstpatienten</b>in Ruhe, Schritt für Schritt</div>
+                        <div class="mcard"><b>Kinder</b>spielerisch</div>
+                        <div class="mcard"><b>Prophylaxe</b>jedes halbe Jahr</div>
+                    </div>
+                </div>
+                <div class="txt">
+                    <h3>B · Warm & nahbar</h3>
+                    <p>Teal kombiniert mit warmem <code>sand</code>, Bogenformen bei den Bildern, Pillen-Buttons. <code>coral</code>
+                        nur für den Notfall-Hinweis, damit er nicht übersehen wird.</p>
+                    <ul>
+                        <li>spricht Familien und Angstpatienten an</li>
+                        <li>Team und Menschen stehen im Vordergrund</li>
+                        <li>Risiko: zweite Farbwelt braucht Disziplin, sonst wirkt es unruhig</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="dir">
+                <div class="mock c" role="img" aria-label="Skizze Richtung C">
+                    <div class="mbar"><span class="logo">◐ Zahnpraxis am Lindenplatz</span><span class="mnav"><span>Leistungen</span><span>Praxis</span><span>Kontakt</span></span><span
+                            class="btn">Termin</span></div>
+                    <div class="mhero">
+                        <div><h4>Präzision, die man nicht spürt</h4>
+                            <p>Moderne Diagnostik und Implantologie.</p><span class="btn">Beratung anfragen</span></div>
+                        <div class="photo"><span>Foto: Detail, Instrumente</span></div>
+                    </div>
+                    <div class="mcards">
+                        <div class="mcard"><span class="stat">3D</span><b>Röntgen</b>digital, strahlenarm</div>
+                        <div class="mcard"><span class="stat">20+</span><b>Jahre</b>Erfahrung</div>
+                        <div class="mcard"><span class="stat">1</span><b>Termin</b>für Kronen</div>
+                    </div>
+                    <div class="hours"><span>Mo–Do 08–18</span><span>Fr 08–13</span></div>
+                </div>
+                <div class="txt">
+                    <h3>C · Präzise & modern</h3>
+                    <p>Dunkles teal-900 als Grundfläche, helles teal-300 als Akzent, kleine Radien und ein strenges
+                        Raster. Zahlen in Mono als Gestaltungselement.</p>
+                    <ul>
+                        <li>passt zu Spezialpraxen (Implantologie, Ästhetik)</li>
+                        <li>hebt sich am stärksten von typischen Praxisseiten ab</li>
+                        <li>Risiko: wirkt kühler, dunkle Flächen mit Fotos sind schwerer zu balancieren</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section aria-labelledby="layout">
+        <span class="eyebrow">04 Aufbau</span>
+        <h2 id="layout">Seitenaufbau und Bausteine</h2>
+        <div class="cols">
+            <div class="card">
+                <h3>Onepager, Reihenfolge</h3>
+                <ol>
+                    <li>Kopfzeile mit Telefon und Termin-Button (sticky, auch mobil)</li>
+                    <li>Hero: Kernaussage, ein Foto, Termin-Button</li>
+                    <li>Leistungen als Karten (6 Stück)</li>
+                    <li>Team mit Portraits und Alt-Texten</li>
+                    <li>Praxis-Rundgang (Bildergalerie)</li>
+                    <li>Öffnungszeiten als echte Tabelle</li>
+                    <li>Anfahrt: Adresse, ÖPNV, Parken, statisches Kartenbild statt eingebetteter Karte</li>
+                    <li>Kontakt und Notdienst</li>
+                    <li>Footer: Impressum, Datenschutz, Bildnachweise</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h3>Typische Muster bei Praxisseiten</h3>
+                <ul>
+                    <li>Termin-Button immer sichtbar, Telefonnummer als <code>tel:</code>-Link</li>
+                    <li>Öffnungszeiten mit Hervorhebung des heutigen Tages (kleines JS)</li>
+                    <li>Leistungen mit kurzer Erklärung statt Fachbegriffen</li>
+                    <li>Hinweis für Angstpatienten und Barrierefreiheit der Räume</li>
+                    <li>FAQ als <code>&lt;details&gt;</code>, ganz ohne ARIA</li>
+                    <li>Kein Online-Buchungstool (bräuchte Backend), stattdessen Telefon und E-Mail</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="refs">
+        <span class="eyebrow">05 Quellen</span>
+        <h2 id="refs">Bildwelt und Inspiration</h2>
+        <div class="cols">
+            <div class="card">
+                <h3>Fotos (Platzhalter)</h3>
+                <p>Helle, natürliche Fotos mit echten Menschen, keine Großaufnahmen von Zähnen oder Instrumenten im
+                    Mund. Kühle Töne passen zu A und C, warmes Licht zu B.</p>
+                <ul>
+                    <li><a href="https://www.pexels.com/search/dentist/">Pexels: dentist</a></li>
+                    <li><a href="https://www.pexels.com/search/dental%20clinic/">Pexels: dental clinic</a></li>
+                    <li><a href="https://unsplash.com/s/photos/dentist">Unsplash: dentist</a></li>
+                    <li><a href="https://unsplash.com/s/photos/dental-clinic-interior">Unsplash: dental clinic
+                        interior</a></li>
+                </ul>
+                <p class="meta">Nachweis kommt ins Impressum, wie in der CLAUDE.md vorgegeben.</p>
+            </div>
+            <div class="card">
+                <h3>Layout-Referenzen</h3>
+                <p>Sammlungen echter und konzeptioneller Praxisseiten zum Stöbern:</p>
+                <ul>
+                    <li><a href="https://dribbble.com/search/dental-website">Dribbble: dental website</a></li>
+                    <li><a href="https://www.behance.net/search/projects/dental%20clinic%20website">Behance: dental
+                        clinic website</a></li>
+                    <li><a href="https://www.awwwards.com/websites/health/">Awwwards: Health</a></li>
+                    <li><a href="https://www.brailleinstitute.org/freefont/">Braille Institute: Atkinson
+                        Hyperlegible</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="ask">
+        <h2 id="ask">Entscheidungen</h2>
+        <div class="ask">
+            <ol>
+                <li><strong>Richtung A</strong> als Basis, ergänzt um das Notfall-Band (<code>coral</code>) aus Richtung
+                    B.
+                </li>
+                <li>Teal-Ton bleibt wie vorgeschlagen (Farbton 190 bis 196). Alle Farbnamen sind englisch.</li>
+                <li>Vorerst ein Onepager. Einzelne Inhalte können später auf eigene Seiten wandern.</li>
+            </ol>
+        </div>
+    </section>
+</main>
+</body>
+</html>
