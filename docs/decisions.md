@@ -13,6 +13,7 @@ Newer decisions are appended at the end. A decision that is replaced keeps its e
 | 006 | Teal palette in oklch, teal-700 for interactive elements | Dentist practice | 2026-11-26 |
 | 007 | FTPS deployment with ftp-deploy and a shared script      | Repository       | 2026-11-26 |
 | 008 | HTML excluded from Prettier                              | Repository       | 2026-11-26 |
+| 009 | Public repository without collaborators                  | Repository       | 2026-11-28 |
 
 ---
 
@@ -146,9 +147,17 @@ FTPS with strict certificate checking.
   developer's FTPS server then resets the data connection (ECONNRESET) and the deployment aborts. The script therefore
   uploads an empty state file first (checked with the SIZE command on the control connection). This needs
   `basic-ftp` as a direct dev dependency; it is already installed as a dependency of ftp-deploy.
-- The CI deploys from `main` with the same `npm run deploy` as a local run. Credentials come from GitHub Secrets
-  (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) and the variable `FTP_SERVER_DIR` instead of `.env`. The deploy job
-  only starts after lint, test, audit and build have passed.
+- The CI deploys from `main` with the same `npm run deploy` as a local run. The deploy job only starts after lint,
+  test, audit and build have passed.
+- Credentials (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) and the variable `FTP_SERVER_DIR` are stored in the GitHub
+  environment `production`, not at repository level, and the deploy job declares `environment: production`. The
+  environment is limited to the `main` branch. Since a collaborator with write access was added, this keeps workflows
+  on other branches from reading the credentials: repository-level secrets are available to every workflow on every
+  branch.
+- While the repository was private on a free plan, GitHub did not enforce rulesets, so a collaborator with write
+  access could have pushed a modified workflow directly to `main` and reached the credentials. This gap is closed by
+  making the repository public without collaborators (see ADR 009); the environment restriction stays in place as a
+  second layer.
 
 ## 008 – HTML excluded from Prettier
 
@@ -165,3 +174,27 @@ YAML and Markdown are still formatted by Prettier.
 
 - HTML formatting is not checked automatically and relies on the developer's discipline and editor settings.
 - W3C validation (an acceptance criterion) is unaffected, since it checks markup, not formatting.
+
+## 009 – Public repository without collaborators
+
+**Status:** accepted
+
+**Context:** The repository is a portfolio and is meant to be read by customers and employers. A friend was invited
+as a collaborator so he could look at the code. On a personal GitHub account, collaborators on a private repository
+always get write access, and a free plan does not enforce rulesets on private repositories. With write access, a
+collaborator could push a workflow to `main` that reads the deployment credentials (ADR 007).
+
+**Decision:** The repository is made public and the collaborator invitation is withdrawn. Anyone can read the code
+without an account or invitation. The deployment credentials stay in the `production` environment, limited to `main`,
+and a ruleset protects `main` (pull request required; the owner is on the bypass list).
+
+**Consequences:**
+
+- The code, the commit history, the ADRs and this documentation are public. The work sample is still unfinished,
+  which is visible to visitors until phase 3.
+- No credentials were ever committed: `.env` is ignored by Git, and the history was checked for `FTP_PASSWORD`
+  values before the switch.
+- Rulesets are enforced on public repositories, so `main` only changes through pull requests (or by the owner).
+- Workflows triggered by pull requests from forks get no secrets, so outside contributions cannot reach the
+  credentials. Workflows must not use `pull_request_target`, which would run with secrets.
+- Contributions from others happen through forks and pull requests, not through collaborator access.
