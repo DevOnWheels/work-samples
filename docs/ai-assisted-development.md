@@ -90,3 +90,25 @@ Entries are grouped per work sample and phase, newest at the end.
 
 - Server folder `work-samples/` with one sub-folder per sample, and the requirement that `npm run deploy` handles all
   samples while `-w` targets a single one.
+
+## Repository – Securing deployment secrets (2026-11-28)
+
+### Where Claude Code helped
+
+- Explained who can access GitHub Actions secrets in public and private repositories, including the difference
+  between repository and environment secrets and why pull requests from forks get no secrets.
+- Searched the Git history for committed credentials before the repository was made public.
+- Pointed out that environment secrets alone do not protect against a collaborator with write access, because that
+  person could change the workflow on `main`.
+
+### Where the developer corrected or completed the picture
+
+- **Rulesets on private repositories.** Claude recommended a ruleset for `main` without knowing that GitHub does not
+  enforce rulesets on private repositories on a free plan. The developer found this message while setting it up.
+- **Not verified by Claude:** that personal-account repositories offer no read-only role for collaborators. Claude
+  stated this as its understanding and asked the developer to check it in the settings.
+
+### Decided by the developer
+
+- Make the repository public and withdraw the collaborator invitation, although the work sample is not finished yet,
+  and keep the environment restriction as a second layer (ADR 009).
