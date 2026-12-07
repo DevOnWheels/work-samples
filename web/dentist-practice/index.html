@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="scroll-smooth motion-reduce:scroll-auto has-[#main-menu:popover-open]:overflow-hidden">
     <head>
         <meta charset="UTF-8">
         <title>Zahnärzte am Lindenplatz - Offenburg</title>
@@ -8,11 +8,353 @@
         <link rel="stylesheet" href="./assets/styles/main.css">
         <script type="module" src="./assets/scripts/main.js"></script>
     </head>
-    <body class="bg-surface text-ink">
-        <main class="mx-auto max-w-3xl px-4 py-12">
-            <h1 class="text-4xl font-extrabold text-teal-900">Gesunde Zähne, entspannte Termine</h1>
-            <p class="mt-4 font-mono text-muted">Mo–Do 08:00–18:00</p>
-            <a href="#termin" class="mt-6 inline-block rounded-lg bg-teal-700 px-5 py-3 font-bold text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Termin vereinbaren</a>
+    <body class="bg-surface hyphens-auto font-sans text-lg leading-[1.6] text-ink">
+        <a href="#inhalt" class="sr-only rounded-lg bg-teal-900 px-4 py-3 font-bold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50">Zum Inhalt springen</a>
+
+        <aside aria-label="Notdienst" class="bg-coral px-4 py-2.5 text-white">
+            <p class="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-3 gap-y-1 text-center text-base font-bold">
+                <span>Zahnschmerzen außerhalb der Sprechzeiten?</span>
+                <a href="tel:+497811234500" class="text-white underline underline-offset-3">Notdienst: 0781 123 45 00</a>
+            </p>
+        </aside>
+
+        <header class="z-20 border-b border-teal-100 bg-white/88 shadow-card backdrop-blur-md">
+            <nav aria-label="Hauptnavigation" class="page-width flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+                <a href="#start" class="flex min-h-11 items-center gap-2.5 text-teal-900 no-underline">
+                    <svg class="size-9 shrink-0" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3" class="text-teal-700"/><path d="M18 3a15 15 0 0 1 0 30z" fill="currentColor" class="text-teal-700"/></svg>
+                    <span class="hidden lg:flex lg:flex-col lg:leading-tight">
+                        <span class="text-lg font-extrabold">Zahnärzte am Lindenplatz</span>
+                        <span class="text-sm text-muted">Zahnmedizin in Offenburg</span>
+                    </span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <button type="button" popovertarget="main-menu" class="cursor-pointer inset-ring-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 font-semibold text-teal-900 hover:bg-teal-50 lg:hidden">
+                        <span>Menü</span>
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <ul id="main-menu" popover
+                        class="overscroll-contain fixed inset-x-3 inset-y-3 h-auto w-auto md:w-2/3 lg:w-auto m-0 open:flex short:open:grid short:grid-cols-2 short:content-start flex-col md:justify-self-end gap-1 rounded-box border border-teal-100 bg-white/88 p-4 shadow-box backdrop-blur-md backdrop:bg-ink/20 transition-[opacity,translate,display,overlay] duration-200 transition-discrete starting:open:opacity-0 starting:open:-translate-y-2 motion-reduce:transition-none lg:static lg:flex lg:flex-row lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+                        <li class="flex short:col-span-2 justify-end lg:hidden sticky top-0">
+                            <button type="button" popovertarget="main-menu" popovertargetaction="hide" aria-label="Menü schließen"
+                                    class="cursor-pointer inline-flex size-11 items-center justify-center rounded-lg hover:bg-teal-600 hover:text-white">
+                                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                            </button>
+                        </li>
+                        <li><a href="#leistungen" class="nav-link">Leistungen</a></li>
+                        <li><a href="#team" class="nav-link">Team</a></li>
+                        <li><a href="#praxis" class="nav-link">Praxis</a></li>
+                        <li><a href="#zeiten" class="nav-link">Öffnungszeiten</a></li>
+                        <li><a href="#anfahrt" class="nav-link">Anfahrt</a></li>
+                        <li><a href="#faq" class="nav-link">Fragen</a></li>
+                    </ul>
+                    <a href="#kontakt" class="btn">Termin</a>
+                </div>
+            </nav>
+        </header>
+
+        <main id="inhalt">
+            <section id="start" aria-labelledby="hero-heading" class="mx-auto max-w-7xl scroll-mt-32 lg:px-4 lg:pt-6 pb-14">
+                <figure class="m-0 aspect-4/3 overflow-hidden lg:rounded-3xl bg-teal-100 md:aspect-21/9">
+                    <picture class="block size-full">
+                        <source media="(min-width: 48rem)" srcset="/images/hero-wide.webp" width="1920" height="823">
+                        <img src="/images/hero.webp" alt="Das Praxisteam im hellen Behandlungsraum" width="1200" height="900" fetchpriority="high" class="size-full object-cover">
+                    </picture>
+                </figure>
+                <div class="overlay-box max-w-160 items-start md:mx-0 md:-mt-50 md:ml-12">
+                    <p class="font-mono text-xs tracking-wider text-muted uppercase">Praxis für Zahnmedizin · Offenburg</p>
+                    <h1 id="hero-heading" class="text-4xl leading-[1.08] font-extrabold tracking-tight text-balance text-teal-900 sm:text-5xl lg:text-display">Gesunde Zähne, entspannte Termine</h1>
+                    <p class="max-w-136 text-xl text-pretty">Zahnmedizin für die ganze Familie. Wir nehmen uns Zeit für Ihre Fragen und behandeln auch Menschen mit Behinderung und Angstpatienten mit viel Ruhe, bei Bedarf in Vollnarkose.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#kontakt" class="btn min-h-12 px-5.5">Termin vereinbaren</a>
+                        <a href="#leistungen" class="inline-flex min-h-12 items-center rounded-lg px-5.5 font-bold text-teal-700 no-underline inset-ring-2 inset-ring-teal-700 transition-colors hover:bg-teal-50 motion-reduce:transition-none">Unsere Leistungen</a>
+                    </div>
+                    <ul class="mt-1 flex flex-wrap gap-x-5 gap-y-2 text-base text-muted">
+                        <li class="flex items-center gap-2"><svg class="size-5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Barrierefreie Praxis</li>
+                        <li class="flex items-center gap-2"><svg class="size-5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Alle Kassen und privat</li>
+                        <li class="flex items-center gap-2"><svg class="size-5 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[Parken / ÖPNV-Hinweis]</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section aria-label="Sprechzeiten in Kürze" class="border-y border-teal-100 bg-teal-50">
+                <div class="page-width flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4.5">
+                    <p class="font-bold text-teal-900">Sprechzeiten</p>
+                    <ul class="flex flex-wrap gap-x-7 gap-y-1.5 font-mono text-base text-teal-900">
+                        <li>Mo–Do 08:00–18:00</li>
+                        <li>Fr 08:00–13:00</li>
+                        <li><a href="#zeiten" class="link">Alle Zeiten</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="leistungen" aria-labelledby="leistungen-heading" class="page-width flex scroll-mt-32 flex-col gap-8 py-18">
+                <header class="flex max-w-176 flex-col gap-2.5">
+                    <h2 id="leistungen-heading" class="section-title">Unsere Leistungen</h2>
+                    <p class="text-pretty text-muted">Kurz erklärt, ohne Fachchinesisch. Im persönlichen Gespräch besprechen wir, was für Sie sinnvoll ist.</p>
+                </header>
+                <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+                            <h3 class="card-title">Prophylaxe</h3>
+                            <p class="grow text-pretty">Professionelle Zahnreinigung entfernt Beläge und Verfärbungen, auch dort, wo die Zahnbürste nicht hinkommt. Etwa 45 bis 60 Minuten.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Prophylaxe</span></a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span>
+                            <h3 class="card-title">Ästhetische Zahnmedizin</h3>
+                            <p class="grow text-pretty">Bleaching und Veneers für ein strahlendes Lächeln, mit ehrlicher Beratung zu dem, was wirklich nötig ist.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Ästhetische Zahnmedizin</span></a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 15 9M13 7l4 4M17 3l4 4M15 5l4 4M4 20l-1.5 1.5"/></svg></span>
+                            <h3 class="card-title">Akupunktur</h3>
+                            <p class="grow text-pretty">Ergänzend zur Behandlung: Akupunktur kann helfen, Anspannung, Würgereiz und Schmerzen zu lindern.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Akupunktur</span></a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M11 12a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg></span>
+                            <h3 class="card-title">Hypnose</h3>
+                            <p class="grow text-pretty">Für Angstpatienten: Mit zahnärztlicher Hypnose erleben Sie die Behandlung tief entspannt und gelassener.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Hypnose</span></a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+                            <h3 class="card-title">Behandlung in Vollnarkose</h3>
+                            <p class="grow text-pretty">Für Menschen mit Behinderung oder großer Angst: die Behandlung im Schlaf, sicher begleitet von erfahrenen Anästhesisten.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Behandlung in Vollnarkose</span></a>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card flex h-full flex-col gap-3">
+                            <span class="card-icon" aria-hidden="true"><svg class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3C4.5 3 3 5 3 7.5c0 2 .8 3.5 1.3 5.5.5 2.2.7 5 1.7 7 .5 1 1.8 1 2.2 0 .6-1.6.8-4 1.8-5 .6-.6 1.4-.6 2 0 1 1 1.2 3.4 1.8 5 .4 1 1.7 1 2.2 0 1-2 1.2-4.8 1.7-7 .5-2 1.3-3.5 1.3-5.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3zM3 11c3 1.5 6 1.5 9 0s6-1.5 9 0"/></svg></span>
+                            <h3 class="card-title">Parodontitis-Therapie</h3>
+                            <p class="grow text-pretty">Schonende Behandlung von Zahnfleischentzündungen, bevor sie den Kieferknochen angreifen, mit regelmäßiger Nachsorge.</p>
+                            <a href="#kontakt" class="link-cta">Mehr erfahren<span class="sr-only">: Parodontitis-Therapie</span></a>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="ruhe-heading" class="border-y border-teal-100 bg-teal-50">
+                <div class="page-width px-0 py-0 pbe-8 lg:py-8 lg:px-4">
+                    <figure class="m-0 aspect-4/3 overflow-hidden lg:rounded-3xl bg-teal-300 md:aspect-21/9">
+                        <picture class="block size-full">
+                        <source media="(min-width: 48rem)" srcset="/images/gespraech-wide.webp" width="1920" height="823">
+                        <img src="/images/gespraech.webp" alt="Gespräch zwischen Zahnärztin und Patientin" width="1200" height="900" loading="lazy" class="size-full object-cover">
+                    </picture>
+                    </figure>
+                    <div class="overlay-box max-w-152 md:-mt-40 md:mr-12 md:ml-auto">
+                        <h2 id="ruhe-heading" class="section-title text-balance">Für alle, denen der Zahnarztbesuch schwerfällt</h2>
+                        <p class="text-pretty">Ob Angst, eine geistige oder körperliche Behinderung oder ein schlechtes Erlebnis von früher: Wir gehen in Ihrem Tempo vor und erklären jeden Schritt.</p>
+                        <ul class="flex flex-col gap-4">
+                            <li class="grid grid-cols-[2rem_1fr] gap-3">
+                                <svg class="size-7 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l3 2"/></svg>
+                                <p><strong class="block text-teal-900">Hypnose und Akupunktur</strong>Sanfte Wege, um Anspannung und Würgereiz zu lindern.</p>
+                            </li>
+                            <li class="grid grid-cols-[2rem_1fr] gap-3">
+                                <svg class="size-7 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                                <p><strong class="block text-teal-900">Behandlung in Vollnarkose</strong>Gemeinsam mit [Anästhesie-Partner], im eigenen Aufwachraum.</p>
+                            </li>
+                            <li class="grid grid-cols-[2rem_1fr] gap-3">
+                                <svg class="size-7 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/></svg>
+                                <p><strong class="block text-teal-900">Stufenloser Zugang</strong>Aufzug, breite Türen und eine rollstuhlgerechte Toilette.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="team" aria-labelledby="team-heading" class="page-width flex scroll-mt-32 flex-col gap-8 py-18">
+                <header class="flex max-w-176 flex-col gap-2.5">
+                    <h2 id="team-heading" class="section-title">Unser Team</h2>
+                    <p class="text-muted">Menschen, die zuhören.</p>
+                </header>
+                <ul class="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
+                    <li class="flex flex-col gap-3">
+                        <img src="/images/team-1.webp" alt="Portrait von [Name]" width="800" height="800" loading="lazy" class="photo aspect-square">
+                        <div>
+                            <h3 class="card-title">[Name]</h3>
+                            <p class="text-muted">Zahnärztin, Praxisinhaberin</p>
+                        </div>
+                    </li>
+                    <li class="flex flex-col gap-3">
+                        <img src="/images/team-2.webp" alt="Portrait von [Name]" width="800" height="800" loading="lazy" class="photo aspect-square">
+                        <div>
+                            <h3 class="card-title">[Name]</h3>
+                            <p class="text-muted">Zahnarzt</p>
+                        </div>
+                    </li>
+                    <li class="flex flex-col gap-3">
+                        <img src="/images/team-3.webp" alt="Portrait von [Name]" width="800" height="800" loading="lazy" class="photo aspect-square">
+                        <div>
+                            <h3 class="card-title">[Name]</h3>
+                            <p class="text-muted">Prophylaxe-Assistenz</p>
+                        </div>
+                    </li>
+                    <li class="flex flex-col gap-3">
+                        <img src="/images/team-4.webp" alt="Portrait von [Name]" width="800" height="800" loading="lazy" class="photo aspect-square">
+                        <div>
+                            <h3 class="card-title">[Name]</h3>
+                            <p class="text-muted">Empfang und Praxismanagement</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="praxis" aria-labelledby="praxis-heading" class="scroll-mt-32 border-y border-teal-100 bg-teal-50">
+                <div class="page-width flex flex-col gap-8 py-18">
+                    <h2 id="praxis-heading" class="section-title">Ein Blick in die Praxis</h2>
+                    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <li><img src="/images/praxis-empfang.webp" alt="Empfang der Praxis" width="1200" height="800" loading="lazy" class="photo aspect-3/2"></li>
+                        <li><img src="/images/praxis-wartebereich.webp" alt="Wartebereich mit Sitzgruppe" width="1200" height="800" loading="lazy" class="photo aspect-3/2"></li>
+                        <li><img src="/images/praxis-behandlungsraum.webp" alt="Behandlungsraum" width="1200" height="800" loading="lazy" class="photo aspect-3/2"></li>
+                        <li><img src="/images/praxis-aufwachraum.webp" alt="Aufwachraum" width="1200" height="800" loading="lazy" class="photo aspect-3/2"></li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="page-width grid grid-cols-1 items-start gap-6 py-18 md:grid-cols-2 lg:grid-cols-3">
+                <section id="zeiten" aria-labelledby="zeiten-heading" class="card flex scroll-mt-32 flex-col gap-4">
+                    <h2 id="zeiten-heading" class="text-2xl font-bold text-teal-900">Öffnungszeiten</h2>
+                    <table id="opening-hours" class="w-full border-collapse text-[1.05rem]">
+                        <caption class="sr-only">Sprechzeiten der Praxis, der heutige Tag ist markiert</caption>
+                        <tbody>
+                            <tr data-weekday="mon" class="hours-row">
+                                <th scope="row" class="hours-day">Montag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">08:00–18:00</td>
+                            </tr>
+                            <tr data-weekday="tue" class="hours-row">
+                                <th scope="row" class="hours-day">Dienstag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">08:00–18:00</td>
+                            </tr>
+                            <tr data-weekday="wed" class="hours-row">
+                                <th scope="row" class="hours-day">Mittwoch<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">08:00–18:00</td>
+                            </tr>
+                            <tr data-weekday="thu" class="hours-row">
+                                <th scope="row" class="hours-day">Donnerstag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">08:00–18:00</td>
+                            </tr>
+                            <tr data-weekday="fri" class="hours-row">
+                                <th scope="row" class="hours-day">Freitag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">08:00–13:00</td>
+                            </tr>
+                            <tr data-weekday="sat" class="hours-row">
+                                <th scope="row" class="hours-day">Samstag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">geschlossen</td>
+                            </tr>
+                            <tr data-weekday="sun" class="hours-row">
+                                <th scope="row" class="hours-day">Sonntag<span class="hours-today"> · heute</span></th>
+                                <td class="hours-time">geschlossen</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-base text-muted">Termine außerhalb dieser Zeiten nach Absprache.</p>
+                </section>
+
+                <section id="anfahrt" aria-labelledby="anfahrt-heading" class="card flex scroll-mt-32 flex-col gap-4">
+                    <h2 id="anfahrt-heading" class="text-2xl font-bold text-teal-900">Anfahrt</h2>
+                    <figure class="m-0 flex flex-col gap-1.5">
+                        <a href="https://www.openstreetmap.org/?mlat=48.46979&amp;mlon=7.94648#map=18/48.46979/7.94648" class="block overflow-hidden rounded-xl border border-teal-100 transition-shadow hover:shadow-box motion-reduce:transition-none">
+                            <img src="/images/karte.svg" alt="Kartenausschnitt: Die Praxis liegt am Lindenplatz in Offenburg, nahe Wilhelmstraße und Steinstraße. Karte auf OpenStreetMap öffnen" width="1280" height="720" loading="lazy" class="aspect-video w-full bg-teal-50 object-cover">
+                        </a>
+                        <figcaption class="text-sm text-muted">Kartendaten © <a href="https://www.openstreetmap.org/copyright" class="link">OpenStreetMap-Mitwirkende</a></figcaption>
+                    </figure>
+                    <address class="not-italic">Lindenplatz [Hausnr.]<br>77652 Offenburg</address>
+                    <dl class="grid gap-2">
+                        <div>
+                            <dt class="font-bold text-teal-900">Bus und Bahn</dt>
+                            <dd>[Haltestelle, Linie, Fußweg]</dd>
+                        </div>
+                        <div>
+                            <dt class="font-bold text-teal-900">Parken</dt>
+                            <dd>[Parkmöglichkeiten, Behindertenparkplatz]</dd>
+                        </div>
+                    </dl>
+                    <a href="https://www.openstreetmap.org/directions?route=%3B48.46979%2C7.94648" class="link-cta">Route planen (OpenStreetMap)</a>
+                </section>
+
+                <section id="kontakt" aria-labelledby="kontakt-heading" class="flex scroll-mt-32 flex-col gap-4.5 rounded-2xl bg-teal-900 p-6 text-white shadow-strong md:col-span-2 lg:col-span-1 [&_a:focus-visible]:outline-teal-300">
+                    <h2 id="kontakt-heading" class="text-2xl font-bold">Termin vereinbaren</h2>
+                    <p class="text-teal-100">Rufen Sie uns an oder schreiben Sie eine E-Mail. Wir melden uns innerhalb eines Werktags.</p>
+                    <a href="tel:+497811234567" class="flex min-h-13 items-center justify-center rounded-lg bg-teal-300 font-mono text-xl font-extrabold text-teal-900 no-underline transition-colors hover:bg-teal-100 motion-reduce:transition-none">0781 123 45 67</a>
+                    <a href="mailto:praxis@example.de" class="flex min-h-13 items-center justify-center rounded-lg font-bold text-white no-underline inset-ring-2 inset-ring-teal-300 transition-colors hover:bg-white/10 motion-reduce:transition-none">praxis@example.de</a>
+                    <div class="flex flex-col gap-1.5 border-t border-white/20 pt-4">
+                        <p class="font-bold">Notfall am Wochenende oder nachts</p>
+                        <p class="text-teal-100">Zahnärztlicher Notdienst: <a href="tel:+497811234500" class="font-bold text-white underline underline-offset-3">0781 123 45 00</a></p>
+                    </div>
+                </section>
+            </div>
+
+            <section id="faq" aria-labelledby="faq-heading" class="mx-auto flex max-w-208 scroll-mt-32 flex-col gap-6 px-4 pt-4 pb-20">
+                <h2 id="faq-heading" class="section-title">Häufige Fragen</h2>
+                <div class="flex flex-col gap-3">
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Was bringe ich zum ersten Termin mit?
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <p class="faq-answer">Ihre Versichertenkarte, falls vorhanden Ihr Bonusheft und eine Liste Ihrer Medikamente. Wenn Sie möchten, kann eine Begleitperson dabei sein.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Was tue ich bei Zahnschmerzen am Wochenende?
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <p class="faq-answer">Außerhalb unserer Sprechzeiten erreichen Sie den zahnärztlichen Notdienst unter <a href="tel:+497811234500" class="link font-bold">0781 123 45 00</a>.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Ist die Praxis barrierefrei?
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <p class="faq-answer">Ja. Die Praxis ist stufenlos über einen Aufzug erreichbar, alle Türen sind breit genug für Rollstühle, und es gibt eine rollstuhlgerechte Toilette.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
+                            Ich habe große Angst vor dem Zahnarzt. Was nun?
+                            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </summary>
+                        <p class="faq-answer">Sagen Sie es uns schon bei der Terminvereinbarung. Wir planen dann mehr Zeit ein, erklären jeden Schritt und vereinbaren ein Stoppzeichen. Bei Bedarf sind auch Hypnose oder eine Behandlung in Vollnarkose möglich.</p>
+                    </details>
+                </div>
+            </section>
+
         </main>
+
+        <footer class="bg-teal-900 text-teal-50 [&_a:focus-visible]:outline-teal-300">
+            <div class="page-width flex flex-col gap-8 pt-12 pb-8">
+                <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="flex flex-col gap-2">
+                        <p class="text-lg font-extrabold text-white">Zahnärzte am Lindenplatz</p>
+                        <address class="not-italic">Lindenplatz [Hausnr.]<br>77652 Offenburg</address>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <p class="font-bold text-white">Kontakt</p>
+                        <a href="tel:+497811234567" class="link-light font-mono">0781 123 45 67</a>
+                        <a href="mailto:praxis@example.de" class="link-light">praxis@example.de</a>
+                    </div>
+                    <nav aria-label="Rechtliches" class="flex flex-col gap-2">
+                        <p class="font-bold text-white">Rechtliches</p>
+                        <ul class="flex flex-col gap-2">
+                            <li><a href="#" class="link-light">Impressum</a></li>
+                            <li><a href="#" class="link-light">Datenschutz</a></li>
+                            <li><a href="#" class="link-light">Erklärung zur Barrierefreiheit</a></li>
+                            <li><a href="#" class="link-light">Bildnachweise</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <p class="border-t border-white/20 pt-5 text-[0.95rem] text-teal-100">© 2026 Zahnärzte am Lindenplatz · Fiktive Praxis, Arbeitsprobe von Dev On Wheels</p>
+            </div>
+        </footer>
     </body>
 </html>

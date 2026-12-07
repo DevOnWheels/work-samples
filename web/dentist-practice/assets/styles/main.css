@@ -21,4 +21,130 @@
     --color-muted: oklch(0.48 0.02 210);
     --color-surface: oklch(0.99 0.004 190);
     --color-coral: oklch(0.55 0.15 35);
+
+    /* Theme Tokens */
+    --shadow-box: 0 8px 24px oklch(0.3 0.055 205 / 0.12);
+    --shadow-card: 0 4px 16px oklch(0.3 0.055 205 / 0.06);
+    --shadow-panel: 0 8px 24px oklch(0.3 0.055 205 / 0.08);
+    /* Shadows: one place for every elevation level */
+    --shadow-strong: 0 12px 32px oklch(0.3 0.055 205 / 0.22);
+
+    /* Radius of the semi-transparent content boxes */
+    --radius-box: 20px;
+
+    /* Font sizes outside Tailwind's default scale */
+    --text-display: 3.6rem;
+    --text-display--line-height: 1.08;
+    --text-section: 2.4rem;
+    --text-section--line-height: 1.25;
+}
+
+@custom-variant short (@media (max-height: 30rem));
+
+/* Element defaults: apply everywhere without a class */
+@layer base {
+    :focus-visible {
+        @apply rounded outline-3 outline-offset-3 outline-teal-700;
+    }
+}
+
+@layer components {
+    .nav-link {
+        @apply flex min-h-11 items-center rounded-md px-3 font-semibold whitespace-nowrap text-ink no-underline hover:bg-teal-700 hover:text-white;
+    }
+
+    /* Layout */
+    .page-width {
+        @apply mx-auto max-w-7xl px-4;
+    }
+
+    .section-title {
+        @apply text-3xl leading-tight font-bold text-teal-900 md:text-section;
+    }
+
+    /* Buttons and links */
+    .btn {
+        @apply inline-flex min-h-11 items-center rounded-lg bg-teal-700 px-4.5 font-bold text-white no-underline transition-colors hover:bg-teal-900 motion-reduce:transition-none;
+    }
+
+    .link {
+        @apply text-teal-700 underline underline-offset-3 hover:text-teal-900;
+    }
+
+    .link-cta {
+        @apply inline-flex min-h-11 items-center font-bold text-teal-700 underline underline-offset-3 hover:text-teal-900;
+    }
+
+    /* Link on dark backgrounds (footer) */
+    .link-light {
+        @apply text-teal-300 underline underline-offset-3 hover:text-white;
+    }
+
+    /* Content boxes */
+    .card {
+        @apply rounded-2xl border border-teal-100 bg-white p-6 shadow-panel;
+    }
+
+    .card-icon {
+        @apply flex size-12 items-center justify-center rounded-xl bg-teal-50 text-teal-700;
+    }
+
+    .card-title {
+        @apply text-xl font-bold text-teal-900;
+    }
+
+    /* Semi-transparent box that overlaps a photo */
+    .overlay-box {
+        @apply relative mx-3 -mt-16 flex flex-col gap-5 rounded-box bg-white/88 p-6 shadow-box backdrop-blur-sm md:p-12;
+    }
+
+    .photo {
+        @apply w-full rounded-2xl bg-teal-100 object-cover shadow-panel;
+    }
+
+    /* Opening hours: main.js sets aria-current="date" on today's row */
+    .hours-row {
+        @apply border-b border-teal-100 last:border-b-0 aria-[current=date]:bg-teal-50 aria-[current=date]:font-bold;
+    }
+
+    .hours-day {
+        @apply px-3 py-2.5 text-left font-[inherit];
+    }
+
+    .hours-time {
+        @apply px-3 py-2.5 text-right font-mono tabular-nums;
+    }
+
+    .hours-today {
+        @apply hidden text-teal-700;
+
+        [aria-current='date'] & {
+            @apply inline;
+        }
+    }
+
+    /* FAQ (details/summary) */
+    .faq-item {
+        @apply rounded-2xl border border-teal-100 bg-white shadow-card;
+    }
+
+    .faq-question {
+        @apply flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-2 font-bold text-teal-900;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    .faq-icon {
+        @apply size-5.5 shrink-0 text-teal-700 transition-transform motion-reduce:transition-none;
+
+        details[open] & {
+            @apply rotate-180;
+        }
+    }
+
+    .faq-answer {
+        @apply px-5 pb-5 text-pretty;
+    }
 }
