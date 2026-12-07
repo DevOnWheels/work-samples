@@ -22,8 +22,8 @@ Small, finished, and polished beats large and half-done. Target scope: a few wor
 - Basic skills: Tailwind.
 - **Therefore, briefly explain Tailwind patterns** the first time you use them (special classes, especially layout
   classes). The developer must be able to explain every line in a job interview.
-- Talk to the developer in **German**, using the informal "du". Everything that goes into the project documentation is written in *
-  _English_*, content of the work samples is in **German** (see guidelines).
+- Talk to the developer in **German**, using the informal "du". Everything that goes into the technical documentation (`docs/`) is
+  written in **English**, the README and the content of the work samples are in **German** (see guidelines).
 
 ## Tech stack (mandatory)
 
@@ -67,7 +67,7 @@ Only add new dependencies after asking and briefly justify each one.
 ### General
 
 - Each website project has its own directory in the `web/` folder.
-- **Language:** – English for code, identifiers, comments, commit messages, README, and all documents under `docs/`. The content of each work sample is written in German.
+- **Language:** – English for code, identifiers, comments, commit messages, and all documents under `docs/`. The README and the content of each work sample are written in German.
 - Work in **small, traceable steps**. One commit = one logical change, using Conventional Commits (`feat:`, `fix:`,
   `test:`, `docs:`, `refactor:`, `style:`, `chore:`, `ci:`).
 - Before larger changes, briefly outline the plan and wait for confirmation.
