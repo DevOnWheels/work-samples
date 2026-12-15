@@ -3,9 +3,7 @@
 Dieses Repository sammelt kleine, fertige Websites, die zeigen, wie Dev On Wheels Webseiten für Kunden aus dem
 Gesundheitswesen, für Vereine und für kleine Unternehmen umsetzt. Jedes Work Sample ist eine statische Seite mit
 semantischem HTML, Tailwind CSS und so wenig JavaScript wie möglich. Es ist barrierearm (WCAG 2.1 AA), funktioniert ab
-375 px Breite und braucht kein Backend. Außerdem dokumentiert das Repository, wie KI-gestützte Entwicklung eingesetzt
-wurde: wo sie geholfen hat und wo sie korrigiert werden musste (siehe
-[docs/ai-assisted-development.md](docs/ai-assisted-development.md), auf Englisch).
+375 px Breite und braucht kein Backend.
 
 ## Erste Schritte
 
@@ -18,7 +16,7 @@ cd work-samples
 npm install
 ```
 
-Das Repository ist ein npm-Workspace (siehe [ADR 001](docs/decisions.md)): Jedes Work Sample in `web/` ist ein eigenes
+Das Repository ist ein npm-Workspace: Jedes Work Sample in `web/` ist ein eigenes
 npm-Paket, und `npm install` im Hauptordner installiert die Abhängigkeiten aller Work Samples auf einmal. Ein
 `npm install` im Ordner eines Work Samples ist nicht nötig.
 
@@ -37,13 +35,13 @@ Für das Deployment werden FTP-Zugangsdaten gebraucht. Dazu `.env.example` nach 
 
 ### Befehle im Hauptordner
 
-| Befehl           | Was er macht                                                                                        |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| `npm run lint`   | Prüft das JavaScript mit ESLint und die Formatierung mit Prettier. Ändert nichts.                   |
-| `npm run format` | Formatiert alle Dateien mit Prettier und speichert die Änderungen. HTML ist ausgenommen (ADR 008).  |
-| `npm test`       | Führt die Vitest-Tests aller Work Samples einmal aus.                                               |
-| `npm run build`  | Baut jedes Work Sample in seinen eigenen `dist/`-Ordner.                                            |
-| `npm run deploy` | Baut alle Work Samples und lädt sie per FTPS hoch. Braucht `.env`, siehe [Deployment](#deployment). |
+| Befehl           | Was er macht                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| `npm run lint`   | Prüft das JavaScript mit ESLint und die Formatierung mit Prettier. Ändert nichts.                    |
+| `npm run format` | Formatiert alle Dateien mit Prettier und speichert die Änderungen. HTML-Dateien bleiben unverändert. |
+| `npm test`       | Führt die Vitest-Tests aller Work Samples einmal aus.                                                |
+| `npm run build`  | Baut jedes Work Sample in seinen eigenen `dist/`-Ordner.                                             |
+| `npm run deploy` | Baut alle Work Samples und lädt sie per FTPS hoch. Braucht `.env`, siehe [Deployment](#deployment).  |
 
 ### Befehle pro Work Sample
 
@@ -95,26 +93,18 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org/) und 
 Commit enthält eine logische Änderung.
 
 | Typ            | Verwendung                                                     |
-|----------------| -------------------------------------------------------------- |
+| -------------- | -------------------------------------------------------------- |
 | 🚀 `feat:`     | neue Funktion                                                  |
 | 🚧 `fix:`      | Fehlerbehebung                                                 |
 | 🔎 `test:`     | Tests hinzufügen oder ändern                                   |
 | 📓 `docs:`     | nur Dokumentation                                              |
 | 🔧 `refactor:` | Code-Umbau, der weder einen Fehler behebt noch etwas hinzufügt |
-| 🖌️ `style:`   | Formatierung, ohne Änderung des Verhaltens                     |
+| 🖌️ `style:`    | Formatierung, ohne Änderung des Verhaltens                     |
 | 🧹 `chore:`    | Wartung, Abhängigkeiten, Konfiguration                         |
 | 📦 `ci:`       | der GitHub-Actions-Workflow                                    |
 
 Beispiel für einen Commit: `feat: close mobile menu on link click`  
 Jedes Work Sample wird in einem eigenen Feature-Branch entwickelt, z. B. `feature/dentist-practice`.
-
-## Dokumentation
-
-Die technische Dokumentation ist auf Englisch:
-
-- [docs/decisions.md](docs/decisions.md): Architekturentscheidungen (ADR)
-- [docs/ai-assisted-development.md](docs/ai-assisted-development.md): wo KI-gestützte Entwicklung geholfen hat und wo
-  nicht
 
 ## Lizenz
 

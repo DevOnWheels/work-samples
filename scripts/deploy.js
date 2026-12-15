@@ -7,7 +7,7 @@
  * only transfers changed files; it keeps track of them in a state file on the server.
  *
  * Credentials are read from environment variables (see .env.example), never from
- * files tracked by Git. ES modules run in strict mode, see docs/decisions.md (ADR 003).
+ * files tracked by Git. ES modules always run in strict mode, so no 'use strict' is needed.
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';

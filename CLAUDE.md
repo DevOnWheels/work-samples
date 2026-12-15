@@ -11,7 +11,6 @@ The project exists to showcase multiple small work samples for customer websites
 Its code and README should demonstrate:
 
 1. a clean, modern **Semantic HTML and Tailwind** frontend,
-1. a reflective stance on **AI-assisted development** (where Claude Code helped and where it did not),
 1. how to create modern and accessible websites.
 
 Small, finished, and polished beats large and half-done. Target scope: a few working days.
@@ -22,7 +21,7 @@ Small, finished, and polished beats large and half-done. Target scope: a few wor
 - Basic skills: Tailwind.
 - **Therefore, briefly explain Tailwind patterns** the first time you use them (special classes, especially layout
   classes). The developer must be able to explain every line in a job interview.
-- Talk to the developer in **German**, using the informal "du". Everything that goes into the technical documentation (`docs/`) is
+- Talk to the developer in **German**, using the informal "du". Everything that goes into the technical documentation (comments, commit messages) is
   written in **English**, the README and the content of the work samples are in **German** (see guidelines).
 
 ## Tech stack (mandatory)
@@ -31,7 +30,7 @@ Small, finished, and polished beats large and half-done. Target scope: a few wor
 | -------------- | ------------------------------------------ |
 | Build          | Vite                                       |
 | Frontend       | Semantic HTML, Javascript in `strict` mode |
-| Styling        | Tailwind, CSS Modules                      |
+| Styling        | Tailwind                                   |
 | Frontend tests | Vitest                                     |
 | Code quality   | ESLint, Prettier                           |
 | CI/CD          | GitHub Actions                             |
@@ -56,9 +55,6 @@ Only add new dependencies after asking and briefly justify each one.
 ├── LICENSE
 ├── README.md
 ├── web/                            # each work sample has its own directory here
-├── docs/
-│   ├── decisions.md                # short architecture decision records (ADR style)
-│   └── ai-assisted-development.md  # explanations why CLAUDE has made a technical decision
 └── .github/workflows/
 ```
 
@@ -67,7 +63,7 @@ Only add new dependencies after asking and briefly justify each one.
 ### General
 
 - Each website project has its own directory in the `web/` folder.
-- **Language:** – English for code, identifiers, comments, commit messages, and all documents under `docs/`. The README and the content of each work sample are written in German.
+- **Language:** – English for code, identifiers, comments, and commit messages. The README and the content of each work sample are written in German.
 - Work in **small, traceable steps**. One commit = one logical change, using Conventional Commits (`feat:`, `fix:`,
   `test:`, `docs:`, `refactor:`, `style:`, `chore:`, `ci:`).
 - Before larger changes, briefly outline the plan and wait for confirmation.
@@ -77,14 +73,12 @@ Only add new dependencies after asking and briefly justify each one.
 - JavaScript `strict`
 - Methods and classes in JavaScript must be commented to outline the reason and functionality.
 - **Accessibility**: full keyboard operability, visible focus, sufficient contrast (WCAG 2.1 AA), a color-blind-friendly
-  color scale, a legend with text rather than color alone, and key figures also shown as a table/list next to the map. Each picture should have an alt text if necessary.
+  color scale, and no information conveyed by color alone. Each picture should have an alt text if necessary.
 - Responsive: usable from 375 px width upwards.
 - Colors should be written in oklch values.
 
-### AI-assisted development (documentation requirement)
+### Uncertainty
 
-- Maintain `docs/ai-assisted-development.md` throughout the project: Where did Claude Code speed things up? Where did it
-  need correcting? Which parts were deliberately written by hand or reviewed with extra care, and why?
 - Actively tell the developer when you are **not sure** about an API, a data field or a license instead of guessing.
 
 ## Working mode
@@ -96,7 +90,6 @@ precedence over working through the phases quickly.
   whole phase at once.
 - **Plan first, then wait.** Before every step, present a short plan (what, which files, why) and wait for explicit
   approval before changing any code.
-- For each work sample the developer
 - **No commits by Claude.** Claude proposes a commit message; the developer reviews the diff and commits himself.
 - Each work sample must be created in its own feature branch.
 
@@ -116,32 +109,30 @@ ESLint/Prettier, CI workflow (lint, test, build) passing.
 
 ### Phase 3 – Polish & release
 
-Accessibility review, responsive layout, README with a screenshot and a short introduction for the new work sample, and an "AI-assisted development" section.
+Accessibility review, responsive layout, README with a short introduction for the new work sample.
 
 ## Acceptance criteria
 
 ### Functional
 
-- [ ] Validation: each work sample must pass the W3C HTML and CSS validator.
+- [ ] Validation: each work sample passes the W3C HTML validator without errors. The W3C CSS validator reports no errors apart from modern CSS features it does not support yet (e.g. `@property`, `@starting-style`, `transition-behavior`).
 - [ ] Performance: each work sample should score a minimum of 90 on https://www.yellowlab.tools
 
 ### Quality
 
 - [ ] `npm run lint`, `npm test` and `npm run build` pass without errors.
 - [ ] The GitHub Actions workflow is green and deploys automatically to a specified remote directory.
-- [ ] Lighthouse (desktop): Performance ≥ 85, Accessibility ≥ 95.
+- [ ] axe Dev Tools and WAVE pass without errors.
 - [ ] The entire work sample is keyboard-operable; contrast meets WCAG 2.1 AA.
 
 ### Documentation & privacy
 
-- [ ] All repository technical content (`docs/`, code comments, commits) is in English. The content of the work sample and README file is in German.
-- [ ] README with a screenshot, live link, and motivation for each work sample.
-- [ ] `docs/ai-assisted-development.md` contains concrete examples of where AI helped and where it did not.
-- [ ] `docs/decisions.md` contains at least three justified decisions (e.g., a choice of color scale, popup functionality, or usage of ARIA tags instead of semantic HTML).
+- [ ] All repository technical content (code comments, commits) is in English. The content of the work sample and README file is in German.
+- [ ] README with a live link and motivation for each work sample.
 - [ ] The developer can explain the structure and key code sections without assistance.
 
 ## Definition of Done (per task)
 
-The code is written, tests present and passing, lint clean, docs updated where needed, a meaningful commit message
+The code is written, tests present and passing, lint clean, a meaningful commit message
 proposed (the developer reviews the diff and commits himself), and a short summary for the developer: what was done,
 what is still open, and what he should take a closer look at.
