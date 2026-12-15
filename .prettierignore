@@ -3,5 +3,5 @@ package-lock.json
 **/dist/
 **/assets/fonts/
 
-# HTML keeps the developer's own formatting (see docs/decisions.md, ADR 008)
+# HTML is excluded so that it keeps the developer's own formatting
 *.html
