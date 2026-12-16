@@ -10,7 +10,8 @@
         "deploy": "npm run deploy --workspaces --if-present",
         "lint": "eslint . && prettier --check .",
         "format": "prettier --write .",
-        "test": "npm run test --workspaces --if-present"
+        "test": "npm run test --workspaces --if-present",
+        "new": "node scripts/new-work-sample.js"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
