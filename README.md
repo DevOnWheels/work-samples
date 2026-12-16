@@ -35,13 +35,14 @@ Für das Deployment werden FTP-Zugangsdaten gebraucht. Dazu `.env.example` nach 
 
 ### Befehle im Hauptordner
 
-| Befehl           | Was er macht                                                                                         |
-| ---------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm run lint`   | Prüft das JavaScript mit ESLint und die Formatierung mit Prettier. Ändert nichts.                    |
-| `npm run format` | Formatiert alle Dateien mit Prettier und speichert die Änderungen. HTML-Dateien bleiben unverändert. |
-| `npm test`       | Führt die Vitest-Tests aller Work Samples einmal aus.                                                |
-| `npm run build`  | Baut jedes Work Sample in seinen eigenen `dist/`-Ordner.                                             |
-| `npm run deploy` | Baut alle Work Samples und lädt sie per FTPS hoch. Braucht `.env`, siehe [Deployment](#deployment).  |
+| Befehl           | Was er macht                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| `npm run lint`   | Prüft das JavaScript mit ESLint und die Formatierung mit Prettier. Ändert nichts.                              |
+| `npm run format` | Formatiert alle Dateien mit Prettier und speichert die Änderungen. HTML-Dateien bleiben unverändert.           |
+| `npm test`       | Führt die Vitest-Tests aller Work Samples einmal aus.                                                          |
+| `npm run build`  | Baut jedes Work Sample in seinen eigenen `dist/`-Ordner.                                                       |
+| `npm run deploy` | Baut alle Work Samples und lädt sie per FTPS hoch. Braucht `.env`, siehe [Deployment](#deployment).            |
+| `npm run new`    | Legt ein neues Work Sample aus dem Template an, siehe [Neues Work Sample anlegen](#neues-work-sample-anlegen). |
 
 ### Befehle pro Work Sample
 
@@ -61,6 +62,50 @@ Aufruf mit `-w <Work Sample>`.
 überträgt nur geänderte Dateien. Mit `FTP_DRY_RUN=true` (Standard in `.env.example`) wird nur aufgelistet, was sich
 ändern würde. Pushes auf `main` veröffentlicht der GitHub-Actions-Workflow automatisch, sobald Lint, Tests und Build
 erfolgreich waren.
+
+## Neues Work Sample anlegen
+
+Neue Work Samples entstehen aus dem Template in `templates/work-sample/`. Es gibt nur den Rahmen vor, nicht die
+Gestaltung:
+
+- vier leere HTML-Seiten nach dem Vorbild von [HTML5 Boilerplate](https://html5boilerplate.com/): Startseite,
+  `impressum.html`, `datenschutz.html` und `barrierefreiheit.html`
+- eine Tailwind-Grundlage in `assets/styles/main.css` mit Farb-Tokens, Grundstilen für `<body>`, Fokusrahmen und
+  einigen Komponenten (`page-width`, `btn`, `link`, `card` …)
+- die Schrift Atkinson Hyperlegible, die Vite-Konfiguration mit allen vier Seiten und ein leeres `main.js`
+
+Die Rechtstexte liegen getrennt davon als Markdown in `templates/texts/`: `impressum.md`, `datenschutz.md` und
+`barrierefreiheit.md`. So lassen sie sich in jede Seitenstruktur übernehmen. Inhalte, die sich pro Work Sample ändern,
+stehen in eckigen Klammern, z. B. `[Name des Work Samples]` oder `[Datum]`.
+
+```bash
+npm run new -- <name> "<Titel>"
+# Beispiel:
+npm run new -- sports-club "TSV Ettenheim"
+```
+
+- `<name>` ist Ordner- und Paketname in Kleinbuchstaben mit Bindestrichen (kebab-case). Er bestimmt auch den Ordner auf
+  dem Server: `web/<name>` wird nach `<FTP_SERVER_DIR>/<name>/` veröffentlicht.
+- `<Titel>` ist der sichtbare Name des fiktiven Unternehmens und landet in den `<title>`-Elementen. Ohne Titel wird der
+  Name verwendet.
+
+Das Skript `scripts/new-work-sample.js` kopiert das Template nach `web/<name>` und setzt Name und Titel ein. Ein
+bestehender Ordner wird nie überschrieben.
+
+Danach:
+
+1. Einen Feature-Branch anlegen: `git switch -c feature/<name>`
+2. `npm install` im Hauptordner ausführen, damit npm das neue Work Sample als Workspace kennt
+3. Den Entwicklungsserver starten: `npm run dev -w <name>`
+4. Anpassen:
+    - Farben in `assets/styles/main.css` (`--color-brand-*`) ersetzen und die Kontraste prüfen
+    - Inhalte der Startseite aufbauen, inklusive Skip-Link, Header, `<main>` und Footer mit Links zu den Rechtsseiten;
+      Bilder kommen nach `public/images/`
+    - die Texte aus `templates/texts/` in die drei Rechtsseiten übernehmen und die Platzhalter in eckigen Klammern
+      füllen, auch die Bildnachweise
+    - `description` und die `og:`-Angaben im `<head>` jeder Seite ausfüllen; für Favicons die Dateien nach `public/`
+      legen und die auskommentierten Zeilen aktivieren
+5. Das Work Sample unten in dieser README vorstellen (Live-Link, Motivation, Besonderheiten)
 
 ## Work Samples
 

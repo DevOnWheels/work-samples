@@ -11,13 +11,13 @@ export default defineConfig([
 
     // Code that runs in the browser: the scripts of each work sample.
     {
-        files: ['web/*/assets/scripts/**/*.js'],
+        files: ['web/*/assets/scripts/**/*.js', 'templates/*/assets/scripts/**/*.js'],
         languageOptions: { globals: globals.browser },
     },
 
     // Code that runs in Node: tooling, configs and tests.
     {
-        files: ['scripts/**/*.js', '*.config.js', 'web/*/*.config.js', '**/*.test.js'],
+        files: ['scripts/**/*.js', '*.config.js', 'web/*/*.config.js', 'templates/*/*.config.js', '**/*.test.js'],
         languageOptions: { globals: globals.node },
     },
 ]);
